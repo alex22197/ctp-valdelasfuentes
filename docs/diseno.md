@@ -45,7 +45,8 @@ clasificación, calendario y nombres.
   «J1», rival y, en gris, fecha corta y «En casa» o «Fuera». A la derecha, el resultado en una
   ficha verde, gris o roja (victoria, empate o derrota), o la etiqueta «Próximo» o «Aplazada».
   Las fases terminadas van plegadas, con su balance («Terminada · 1 empate, 2 derrotas»). A los
-  gestores, un solo enlace por fila según toque: convocatoria, meter resultados o editarlos.
+  gestores, los enlaces según toque: la convocatoria antes del partido; el día del partido,
+  también meter resultados; y cuando ya pasó, los resultados y la alineación (para corregirla).
 - En escritorio, a dos columnas: el próximo partido junto a la convocatoria y, debajo, la
   clasificación junto al calendario.
 

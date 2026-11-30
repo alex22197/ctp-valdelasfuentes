@@ -66,6 +66,22 @@ Si cambias una convocatoria ya publicada, se ve en la portada en cuanto la guard
 Si la web rechaza un marcador, el mensaje explica qué regla de la normativa no cumple. En un
 WO en contra se quita la pareja del partido, porque no jugó nadie.
 
+Cada partido dice quién jugó de revés y quién de drive. Si no es lo que pasó (jugó otra
+persona, o cambiaron de lado), sigue en la sección siguiente.
+
+## Corregir la alineación de una jornada ya jugada
+
+1. En la pantalla de **Resultados** de la jornada, pulsa **Cambia la alineación**. También está
+   en **Gestión** (botón **Alineación** de la jornada) y en el **Calendario** del **Inicio**.
+2. Toca el lado que quieras cambiar y elige al jugador, como al hacer la convocatoria. Para
+   intercambiar a dos, coloca a cada uno en el sitio del otro.
+3. Pulsa **Guardar alineación**. Los resultados no cambian; las estadísticas y las fichas de
+   los jugadores pasan a contar la alineación corregida. Quien sale de la alineación deja de
+   estar convocado y quien entra (un comodín, por ejemplo) queda convocado.
+
+En una jornada pasada se puede elegir a quien estaba en la plantilla aquel día, aunque se diera
+de baja después. Los partidos con WO en contra no se pueden tocar, porque no jugó nadie.
+
 ## Semana de jornada
 
 | Cuándo                                         | Quién      | Qué                                                                                                                                   |

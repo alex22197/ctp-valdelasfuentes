@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { SupabaseClientService } from '@core/supabase/supabase-client.service';
 import { lanzarSiHayError } from '@core/supabase/error-acceso-datos';
 import { fechaIsoEnMadrid } from '@shared/utils/fechas';
-import { mapearConvocables } from './disponibilidad.mapper';
+import { fechaReferenciaPlantilla, mapearConvocables } from './disponibilidad.mapper';
 import type { JugadorConvocable } from './interfaces/jugador-convocable.interface';
 
 /**
@@ -16,7 +16,9 @@ export class DisponibilidadService {
 
   /**
    * Jugadores que se pueden convocar en una confrontación (plantilla y comodines), con
-   * quién está ya convocado. Vacío si la confrontación no existe.
+   * quién está ya convocado. Vacío si la confrontación no existe. En una jornada pasada, la
+   * plantilla es la de aquel día: así se puede corregir la alineación de quien jugó y se dio
+   * de baja después.
    */
   async obtenerConvocables(
     idConfrontacion: string,
@@ -24,7 +26,7 @@ export class DisponibilidadService {
   ): Promise<JugadorConvocable[]> {
     const { data: confrontacion, error: errorConfrontacion } = await this.supabase
       .from('confrontacion')
-      .select('fase(competicion_id)')
+      .select('fecha_hora, fecha_prevista, fase(competicion_id)')
       .eq('id', idConfrontacion)
       .maybeSingle();
     lanzarSiHayError(errorConfrontacion, 'No se ha podido cargar la jornada.');
@@ -44,10 +46,13 @@ export class DisponibilidadService {
     ]);
     lanzarSiHayError(plantilla.error, 'No se ha podido cargar la plantilla.');
     lanzarSiHayError(disponibilidad.error, 'No se ha podido cargar la convocatoria.');
+    const diaJornada = confrontacion.fecha_hora
+      ? fechaIsoEnMadrid(new Date(confrontacion.fecha_hora))
+      : confrontacion.fecha_prevista;
     return mapearConvocables(
       plantilla.data ?? [],
       disponibilidad.data ?? [],
-      fechaIsoEnMadrid(hoy),
+      fechaReferenciaPlantilla(diaJornada, fechaIsoEnMadrid(hoy)),
     );
   }
 }

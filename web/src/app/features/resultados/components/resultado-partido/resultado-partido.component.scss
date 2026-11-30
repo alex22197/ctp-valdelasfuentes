@@ -22,6 +22,35 @@
   gap: 2px;
 }
 
+// Revés a la izquierda y drive a la derecha, como en la pista.
+.pareja {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-3);
+  margin: var(--espacio-1) 0 0;
+}
+
+.lado {
+  min-width: 0;
+}
+
+.nombre-lado {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.jugador {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.jugador--vacio {
+  color: var(--color-tinta-suave);
+  font-weight: 400;
+}
+
 .titulo {
   font-size: var(--texto-l);
   font-weight: 800;

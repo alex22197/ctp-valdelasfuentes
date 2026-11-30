@@ -1,7 +1,7 @@
 import type { SetFormulario } from '../interfaces/set-formulario.interface';
 import {
   construirMarcador,
-  describirPareja,
+  ladosPareja,
   marcadoresIguales,
   setsFormularioDesde,
 } from './formulario-resultado';
@@ -76,12 +76,17 @@ describe('marcadoresIguales', () => {
   });
 });
 
-describe('describirPareja', () => {
-  it('nombra a la pareja aunque esté incompleta', () => {
+describe('ladosPareja', () => {
+  it('dice quién juega de revés y quién de drive, aunque falte alguno', () => {
     const sergio = { id: 's', nombreMostrar: 'Sergio' };
     const jorge = { id: 'j', nombreMostrar: 'Jorge' };
-    expect(describirPareja(sergio, jorge)).toBe('Sergio y Jorge');
-    expect(describirPareja(null, jorge)).toBe('Jorge y pareja sin asignar');
-    expect(describirPareja(null, null)).toBe('Pareja sin asignar');
+    expect(ladosPareja(sergio, jorge)).toEqual([
+      { lado: 'Revés', nombre: 'Sergio' },
+      { lado: 'Drive', nombre: 'Jorge' },
+    ]);
+    expect(ladosPareja(null, jorge)).toEqual([
+      { lado: 'Revés', nombre: null },
+      { lado: 'Drive', nombre: 'Jorge' },
+    ]);
   });
 });

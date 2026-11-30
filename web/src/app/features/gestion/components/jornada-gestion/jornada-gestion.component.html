@@ -31,12 +31,10 @@
   }
 
   <div class="acciones">
-    @if (estadoPorJugar()) {
-      <a class="boton" [routerLink]="['/convocatoria', actual.id]">
-        Convocatoria
-        <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
-      </a>
-    }
+    <a class="boton" [routerLink]="['/convocatoria', actual.id]">
+      {{ estadoPorJugar() ? 'Convocatoria' : 'Alineación' }}
+      <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
+    </a>
     <a class="boton" [routerLink]="['/resultados', actual.id]">
       {{ accionResultados() }}
       <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
