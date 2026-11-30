@@ -127,18 +127,30 @@ clasificación, calendario y nombres.
 
 **Estadísticas** (construida; pública, en el menú)
 
-- Filtro en píldoras: «Toda la liga» y cada fase de la competición.
-- **Evolución de la temporada**: barras claras con los partidos ganados en cada jornada y una
-  línea por fase con los puntos acumulados (sin sanciones; vuelven a cero en cada fase y una
-  jornada con partidos pendientes queda como hueco). Al tocar una jornada sale su ficha
-  abierta debajo; al entrar, la última.
-- **Jornada a jornada**: una ficha por jornada (`ctp-ficha-jornada`), cerrada. Arriba, número,
+Arriba va lo que se entiende de un vistazo, sin gráficas que haya que explicar; el detalle,
+debajo.
+
+- Filtro en píldoras, en una sola fila que se desliza: «Toda la liga» y cada fase con su nombre
+  corto («Apertura», «Retos de descenso»), sin la división ni la zona.
+- **La pista de la temporada** (`ctp-pista-temporada`, #103): el título dice el dato («Hemos
+  ganado 19 de 42 partidos») y la pista lo dibuja. Cada bola es un partido de una pareja: al
+  otro lado de la red, las amarillas que pasaron (ganados); en nuestro campo, pegadas a la red,
+  las que no (perdidos, solo el contorno). La cifra de ganados es la grande; la de perdidos, más
+  baja. Las bolas aparecen una detrás de otra al entrar y encogen cuando hay muchas.
+- **Jornada a jornada** (`ctp-resultados-jornadas`): una tira con la ficha de marcador de cada
+  jornada, en su orden y por fase: verde si ganamos, gris si empatamos, rojo si perdimos (como
+  en el calendario) y en discontinuo si quedan partidos por jugar. Al tocar una sale su ficha
+  debajo (`ctp-ficha-jornada`), cerrada; al entrar, la última. Arriba, número,
   rival, marcador y puntos («puntos pendientes» si falta algún partido); debajo, una tira con un
   recuadro por partido agrupado en Masculino, Femenino y Mixto. Al abrirla, cada partido con
   «Pareja 1…», quién jugó y los sets, o «WO», «Abandono», «Suspendido» o «Por jugar». Ganado:
   verde oscuro relleno y ✓; perdido: borde rojo y ✕; por jugar: borde discontinuo y –
   (mixin `resultado.marca` de `_resultado-partido.scss`). Sin códigos tipo M1: no se
   entienden.
+- **Evolución de la temporada** (más abajo, tras «Nosotros contra el grupo»): barras claras con
+  los partidos ganados en cada jornada y una línea por fase con los puntos acumulados (sin
+  sanciones; vuelven a cero en cada fase y una jornada con partidos pendientes queda como
+  hueco). Al tocar una jornada sale su ficha abierta debajo.
 - **Nosotros contra el grupo**: barras de ECharts que salen del centro, a la derecha los partidos
   a favor (verde oscuro) y a la izquierda los en contra (rojo) de cada equipo del grupo, de
   mejor a peor diferencia, el nuestro en negrita. Salen de `fase_equipo` sumando las fases

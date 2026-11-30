@@ -2,13 +2,19 @@
   display: block;
 }
 
+// Una sola fila: si no cabe, se desliza con el dedo. El relleno deja sitio al aro del foco.
 .pildoras {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--espacio-2);
+  margin: calc(-1 * var(--espacio-1)) calc(-1 * var(--espacio-2));
+  padding: var(--espacio-1) var(--espacio-2);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .pildora {
+  flex: none;
+  white-space: nowrap;
   min-height: var(--minimo-tactil);
   padding: 0 var(--espacio-4);
   border: 1.5px solid var(--color-borde-fuerte);

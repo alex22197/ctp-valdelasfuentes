@@ -1,0 +1,28 @@
+@let actual = resumen();
+<div class="pista" [attr.data-tamano]="tamano()">
+  <div class="campo">
+    <p class="cuenta">
+      <strong class="cifra">{{ actual.ganados }}</strong>
+      <span class="que">{{ actual.ganados === 1 ? 'partido ganado' : 'partidos ganados' }}</span>
+    </p>
+    <div class="bolas" aria-hidden="true">
+      @for (bola of ganadas(); track bola) {
+        <span class="bola bola--ganada" [style.animation-delay.ms]="retraso(bola)"></span>
+      }
+    </div>
+  </div>
+
+  <div class="red" aria-hidden="true"></div>
+
+  <div class="campo">
+    <div class="bolas" aria-hidden="true">
+      @for (bola of perdidas(); track bola) {
+        <span class="bola bola--perdida" [style.animation-delay.ms]="retraso(bola)"></span>
+      }
+    </div>
+    <p class="cuenta cuenta--perdidos">
+      <strong class="cifra">{{ actual.perdidos }}</strong>
+      <span class="que">{{ actual.perdidos === 1 ? 'perdido' : 'perdidos' }}</span>
+    </p>
+  </div>
+</div>
