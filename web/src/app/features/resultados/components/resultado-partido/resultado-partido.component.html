@@ -1,7 +1,16 @@
 <article class="partido" [class.partido--mixto]="partido().tipo === 'mixto'">
   <header class="cabecera">
     <h2 class="titulo">{{ titulo() }}</h2>
-    <p class="texto-secundario">{{ pareja() }}</p>
+    <dl class="pareja">
+      @for (lado of pareja(); track lado.lado) {
+        <div class="lado">
+          <dt class="nombre-lado">{{ lado.lado }}</dt>
+          <dd class="jugador" [class.jugador--vacio]="lado.nombre === null">
+            {{ lado.nombre ?? 'Sin asignar' }}
+          </dd>
+        </div>
+      }
+    </dl>
   </header>
 
   <form class="formulario" novalidate (submit)="enviar($event)">

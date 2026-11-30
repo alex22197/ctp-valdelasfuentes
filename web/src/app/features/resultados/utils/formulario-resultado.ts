@@ -2,6 +2,7 @@ import type { JugadorAlineado } from '@data-access/alineaciones/interfaces/jugad
 import type { MarcadorPartido } from '@data-access/resultados/interfaces/marcador-partido.interface';
 import type { SetPartido } from '@data-access/resultados/interfaces/set-partido.interface';
 import type { TipoResultadoPartido } from '@data-access/resultados/interfaces/tipo-resultado-partido.type';
+import type { LadoPareja } from '../interfaces/lado-pareja.interface';
 import type { OpcionResultado } from '../interfaces/opcion-resultado.interface';
 import type { SetFormulario } from '../interfaces/set-formulario.interface';
 
@@ -24,16 +25,15 @@ export function resultadoLlevaSets(resultado: TipoResultadoPartido | null): bool
   return resultado === 'normal' || resultado === 'abandono' || resultado === 'suspendido';
 }
 
-/** «Sergio y Jorge», «Rocio y pareja sin asignar» o «Pareja sin asignar». */
-export function describirPareja(
+/** Quién juega en cada lado de la pista, revés primero; `null` si ese lado está sin asignar. */
+export function ladosPareja(
   reves: JugadorAlineado | null,
   drive: JugadorAlineado | null,
-): string {
-  const nombres = [reves, drive].flatMap((jugador) => (jugador ? [jugador.nombreMostrar] : []));
-  if (nombres.length === 2) {
-    return `${nombres[0]} y ${nombres[1]}`;
-  }
-  return nombres.length === 1 ? `${nombres[0]} y pareja sin asignar` : 'Pareja sin asignar';
+): LadoPareja[] {
+  return [
+    { lado: 'Revés', nombre: reves?.nombreMostrar ?? null },
+    { lado: 'Drive', nombre: drive?.nombreMostrar ?? null },
+  ];
 }
 
 /** Las tres filas del formulario a partir de los sets guardados. */

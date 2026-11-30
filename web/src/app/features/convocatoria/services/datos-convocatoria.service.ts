@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 import { AlineacionesService } from '@data-access/alineaciones/alineaciones.service';
 import { ConfrontacionesService } from '@data-access/confrontaciones/confrontaciones.service';
+import { estaPorJugar } from '@data-access/confrontaciones/estado-jornada';
 import type { DatosConfrontacion } from '@data-access/confrontaciones/interfaces/datos-confrontacion.interface';
 import { AccionConEstado } from '@shared/utils/accion-con-estado';
 import { DisponibilidadService } from '@data-access/disponibilidad/disponibilidad.service';
@@ -21,7 +22,8 @@ import { construirTablaConvocatoria, convocatoriaCopiable } from '../utils/tabla
 
 /**
  * Datos de la convocatoria de la confrontación de la ruta: la alineación que se está
- * editando y la tabla de la convocatoria para WhatsApp. Se provee en la
+ * editando (también después de jugar, para corregirla) y la tabla de la convocatoria para
+ * WhatsApp. Se provee en la
  * propia página, así que vive y muere con ella.
  */
 @Injectable()
@@ -54,6 +56,20 @@ export class DatosConvocatoriaService {
   readonly confrontacionActual = computed(() =>
     this.confrontacion.hasValue() ? this.confrontacion.value() : null,
   );
+  /**
+   * Ya se jugó: terminada, o con algún partido con resultado (una aplazada que se acaba de
+   * jugar). Ya no hay convocatoria que publicar; solo se corrige quién jugó y en qué lado.
+   */
+  readonly jugada = computed(() => {
+    const confrontacion = this.confrontacionActual();
+    if (!confrontacion) {
+      return false;
+    }
+    const conResultado =
+      this.partidos.hasValue() &&
+      this.partidos.value().some((partido) => partido.marcador.resultado !== null);
+    return !estaPorJugar(confrontacion.estado) || conResultado;
+  });
   readonly jugadores = computed(() =>
     this.convocables.hasValue() ? this.convocables.value() : [],
   );

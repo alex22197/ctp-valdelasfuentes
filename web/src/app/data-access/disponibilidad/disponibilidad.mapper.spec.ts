@@ -1,4 +1,8 @@
-import { type FilaPlantillaConvocable, mapearConvocables } from './disponibilidad.mapper';
+import {
+  type FilaPlantillaConvocable,
+  fechaReferenciaPlantilla,
+  mapearConvocables,
+} from './disponibilidad.mapper';
 
 function enPlantilla(
   id: string,
@@ -54,5 +58,17 @@ describe('mapearConvocables', () => {
       HOY,
     );
     expect(lista.map((j) => j.id)).toEqual(['baja-convocado', 'baja-manana']);
+  });
+});
+
+describe('fechaReferenciaPlantilla', () => {
+  it('en una jornada pasada, la plantilla es la de aquel día', () => {
+    expect(fechaReferenciaPlantilla('2026-11-08', '2026-11-30')).toBe('2026-11-08');
+  });
+
+  it('hoy o más adelante, y sin fecha, se mira con la de hoy', () => {
+    expect(fechaReferenciaPlantilla('2026-11-30', '2026-11-30')).toBe('2026-11-30');
+    expect(fechaReferenciaPlantilla('2026-12-14', '2026-11-30')).toBe('2026-11-30');
+    expect(fechaReferenciaPlantilla(null, '2026-11-30')).toBe('2026-11-30');
   });
 });

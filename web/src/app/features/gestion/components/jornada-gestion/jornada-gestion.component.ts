@@ -9,8 +9,8 @@ import type { EstadoAccion } from '@shared/utils/interfaces/estado-accion.type';
 import { EstadoJornadaComponent } from '../estado-jornada/estado-jornada.component';
 
 /**
- * Una jornada con lo que se puede gestionar de ella: su convocatoria, sus resultados y, si
- * sigue por jugar, aplazarla o suspenderla.
+ * Una jornada con lo que se puede gestionar de ella: su convocatoria (su alineación, cuando ya
+ * terminó), sus resultados y, si sigue por jugar, aplazarla o suspenderla.
  */
 @Component({
   selector: 'ctp-jornada-gestion',
@@ -27,7 +27,7 @@ export class JornadaGestionComponent {
 
   /**
    * El estado si sigue por jugar; `null` si ya terminó (jugada o no comparecencia), que ya no
-   * se convoca, aunque sus resultados se pueden corregir.
+   * se convoca, aunque su alineación y sus resultados se pueden corregir.
    */
   protected readonly estadoPorJugar = computed(() => {
     const estado = this.jornada().estado;

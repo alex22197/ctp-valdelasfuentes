@@ -21,7 +21,8 @@ import { opcionesParaPista } from '../../utils/opciones-hueco';
 
 /**
  * Convocatoria de una jornada, vista de capitán: alineación sobre las pistas, comprobación
- * de normativa, publicación y la imagen de la convocatoria para WhatsApp.
+ * de normativa, publicación y la imagen de la convocatoria para WhatsApp. Si ya se jugó, es
+ * solo la alineación, para corregir quién jugó y en qué lado.
  */
 @Component({
   selector: 'ctp-convocatoria-page',

@@ -41,10 +41,16 @@
     }
   </header>
 
-  <p class="texto-secundario explicacion">
-    Cada partido se guarda por separado. Si alguno se suspende o falta por jugar, puedes volver más
-    tarde a completarlo.
-  </p>
+  <div class="explicacion">
+    <p class="texto-secundario">
+      Cada partido se guarda por separado. Si alguno se suspende o falta por jugar, puedes volver
+      más tarde a completarlo.
+    </p>
+    <p class="texto-secundario">
+      ¿Jugó otra persona o cambiaron de lado?
+      <a [routerLink]="['/convocatoria', confrontacion.id]">Cambia la alineación</a>.
+    </p>
+  </div>
 
   @if (datos.resultados.error()) {
     <ctp-mensaje-estado tipo="error" texto="No se han podido cargar los partidos." />

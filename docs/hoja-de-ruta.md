@@ -76,6 +76,9 @@ Solo para gestores (`gestorGuard`), pensadas para el móvil. La jornada 1 se jue
 8. ~~(#92) **Jornadas aplazadas y suspendidas**~~: hecho. En Gestión, cada jornada por jugar se
    aplaza o se suspende (se borra su fecha) y se puede deshacer; sale una etiqueta en el
    calendario. Un WO de todo el equipo se mete como WO en los seis partidos.
+9. ~~(#102) **Corregir la alineación después de jugar**~~: hecho. La alineación se abre desde
+   los resultados, Gestión y el calendario también en jornadas jugadas (sin publicación ni
+   copia para WhatsApp), y cada partido de los resultados dice quién jugó de revés y de drive.
 
 ## 3. Scraper semanal y copia de seguridad
 
