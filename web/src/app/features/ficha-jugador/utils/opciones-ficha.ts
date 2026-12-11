@@ -5,6 +5,7 @@ import { opcionesBalance } from '@shared/utils/graficas/opciones-balance';
 import { contarPartidos, opcionesComunes } from '@shared/utils/graficas/opciones-comunes';
 import type { FaseTemporada } from '../interfaces/fase-temporada.interface';
 import type { FilaTemporada } from '../interfaces/fila-temporada.interface';
+import { etiquetasTemporada } from './etiquetas-temporada';
 
 /** Anillo de partidos ganados (verde oscuro) y perdidos (rojo), con el % en el centro. */
 export function opcionesAnillo(
@@ -86,14 +87,22 @@ export function opcionesTemporada(
     grid: { left: 4, right: 4, top: 24, bottom: 4, containLabel: true },
     xAxis: {
       type: 'category',
-      data: filas.map((f) => (f.jornada ? `J${f.jornada}` : f.rival)),
+      data: etiquetasTemporada(fases),
       axisTick: { show: false },
       axisLine: { lineStyle: { color: colores.bordeFuerte } },
-      axisLabel: { color: colores.tinta, fontWeight: 700 },
+      axisLabel: {
+        interval: 0,
+        color: colores.tinta,
+        fontWeight: 700,
+        lineHeight: 16,
+        rich: { fase: { color: colores.tintaTenue, fontSize: 10, fontWeight: 500 } },
+      },
     },
     yAxis: {
       type: 'value',
       minInterval: 1,
+      // Con alguna barra por debajo de cero, hueco para su cifra sin pisar las etiquetas.
+      min: ({ min }: { min: number }): number => (min < 0 ? min - 3 : 0),
       axisLabel: { color: colores.tintaTenue },
       splitLine: { lineStyle: { color: colores.borde } },
     },
