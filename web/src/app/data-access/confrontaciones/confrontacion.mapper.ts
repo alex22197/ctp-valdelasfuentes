@@ -3,7 +3,7 @@ import { mapearEquipoResumen } from '@data-access/equipos/equipo.mapper';
 import type { ConfrontacionNuestroEquipo } from './interfaces/confrontacion-nuestro-equipo.interface';
 import type { MarcadorConfrontacion } from './interfaces/marcador-confrontacion.interface';
 
-type FilaEquipo = Pick<Tables<'equipo'>, 'id' | 'nombre' | 'es_nuestro' | 'sede'>;
+type FilaEquipo = Pick<Tables<'equipo'>, 'id' | 'nombre' | 'nombre_corto' | 'es_nuestro' | 'sede'>;
 
 export type FilaConfrontacion = Pick<
   Tables<'confrontacion'>,

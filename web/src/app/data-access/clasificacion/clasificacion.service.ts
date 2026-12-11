@@ -15,7 +15,7 @@ export class ClasificacionService {
     const { data, error } = await this.supabase
       .from('fase_equipo')
       .select(
-        'posicion, puntos, ganados, empatados, perdidos, partidos_favor, partidos_contra, actualizado_en, equipo(id, nombre, es_nuestro)',
+        'posicion, puntos, ganados, empatados, perdidos, partidos_favor, partidos_contra, actualizado_en, equipo(id, nombre, nombre_corto, es_nuestro)',
       )
       .eq('fase_id', idFase)
       .order('posicion', { ascending: true, nullsFirst: false });
@@ -30,7 +30,9 @@ export class ClasificacionService {
     }
     const { data, error } = await this.supabase
       .from('fase_equipo')
-      .select('fase_id, partidos_favor, partidos_contra, equipo(id, nombre, es_nuestro)')
+      .select(
+        'fase_id, partidos_favor, partidos_contra, equipo(id, nombre, nombre_corto, es_nuestro)',
+      )
       .in('fase_id', [...idsFases]);
     lanzarSiHayError(error, 'No se han podido cargar los partidos del grupo.');
     return (data ?? []).map(mapearPartidosGrupo);

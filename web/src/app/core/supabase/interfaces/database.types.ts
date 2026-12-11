@@ -12,16 +12,17 @@ export type Database = {
         Row: {
           activa: boolean;
           created_at: string;
-          formato: Json;
+          formato: NonNullable<Json>;
           id: string;
           nombre: string;
           temporada: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activa?: boolean;
           created_at?: string;
-          formato?: Json;
+          formato?: NonNullable<Json>;
           id?: string;
           nombre: string;
           temporada: string;
@@ -30,7 +31,7 @@ export type Database = {
         Update: {
           activa?: boolean;
           created_at?: string;
-          formato?: Json;
+          formato?: NonNullable<Json>;
           id?: string;
           nombre?: string;
           temporada?: string;
@@ -57,6 +58,7 @@ export type Database = {
           updated_at: string;
           visitante_id: string;
         };
+        ComputedFields: never;
         Insert: {
           acta_enviada?: boolean;
           convocatoria_publicada?: boolean;
@@ -150,6 +152,7 @@ export type Database = {
           created_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           user_id: string;
@@ -169,6 +172,7 @@ export type Database = {
           respuesta: Database['public']['Enums']['respuesta_encuesta'] | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           confrontacion_id: string;
           convocado?: boolean;
@@ -237,6 +241,7 @@ export type Database = {
           mensaje: string | null;
           ok: boolean;
         };
+        ComputedFields: never;
         Insert: {
           fecha?: string;
           id?: string;
@@ -257,15 +262,18 @@ export type Database = {
           es_nuestro: boolean;
           id: string;
           nombre: string;
+          nombre_corto: string | null;
           nombre_web: string | null;
           sede: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           es_nuestro?: boolean;
           id?: string;
           nombre: string;
+          nombre_corto?: string | null;
           nombre_web?: string | null;
           sede?: string | null;
           updated_at?: string;
@@ -275,6 +283,7 @@ export type Database = {
           es_nuestro?: boolean;
           id?: string;
           nombre?: string;
+          nombre_corto?: string | null;
           nombre_web?: string | null;
           sede?: string | null;
           updated_at?: string;
@@ -294,6 +303,7 @@ export type Database = {
           updated_at: string;
           url_grupo: string | null;
         };
+        ComputedFields: never;
         Insert: {
           competicion_id: string;
           created_at?: string;
@@ -341,6 +351,7 @@ export type Database = {
           posicion: number | null;
           puntos: number;
         };
+        ComputedFields: never;
         Insert: {
           actualizado_en?: string | null;
           empatados?: number;
@@ -402,6 +413,7 @@ export type Database = {
           email: string;
           rol: Database['public']['Enums']['rol_usuario'];
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email: string;
@@ -423,6 +435,7 @@ export type Database = {
           sexo: Database['public']['Enums']['sexo'];
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -447,6 +460,7 @@ export type Database = {
           nombre_completo: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           jugador_id: string;
           nombre_completo?: string | null;
@@ -473,6 +487,7 @@ export type Database = {
           lado: Database['public']['Enums']['lado'];
           partido_id: string;
         };
+        ComputedFields: never;
         Insert: {
           jugador_id: string;
           lado: Database['public']['Enums']['lado'];
@@ -533,6 +548,7 @@ export type Database = {
           tipo: Database['public']['Enums']['tipo_partido'];
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           confrontacion_id: string;
           created_at?: string;
@@ -601,6 +617,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           jugador_id?: string | null;
@@ -636,6 +653,7 @@ export type Database = {
           jugador_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           alta?: string | null;
           baja?: string | null;
@@ -682,6 +700,7 @@ export type Database = {
           tiebreak_nuestros: number | null;
           tiebreak_rival: number | null;
         };
+        ComputedFields: never;
         Insert: {
           juegos_nuestros: number;
           juegos_rival: number;
@@ -738,6 +757,7 @@ export type Database = {
           partidos_pendientes: number | null;
           partidos_perdidos: number | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       estadistica_jornada: {
@@ -758,6 +778,7 @@ export type Database = {
           rival_id: string | null;
           rival_nombre: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -794,6 +815,7 @@ export type Database = {
           toda_la_competicion: boolean | null;
           wo_a_favor: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -832,6 +854,7 @@ export type Database = {
           porcentaje_victorias: number | null;
           toda_la_competicion: boolean | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -871,6 +894,7 @@ export type Database = {
           tipo: Database['public']['Enums']['tipo_partido'] | null;
           toda_la_competicion: boolean | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -912,6 +936,7 @@ export type Database = {
           tipo: Database['public']['Enums']['tipo_partido'] | null;
           toda_la_competicion: boolean | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -957,6 +982,7 @@ export type Database = {
           sin_responder: number | null;
           toda_la_competicion: boolean | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -1004,6 +1030,7 @@ export type Database = {
           tiebreaks_jugados: number | null;
           tipo: Database['public']['Enums']['tipo_partido'] | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -1051,6 +1078,7 @@ export type Database = {
           sets_perdidos: number | null;
           tipo: Database['public']['Enums']['tipo_partido'] | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -1096,6 +1124,7 @@ export type Database = {
           wo_a_favor: number | null;
           wo_en_contra: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'confrontacion_fase_id_fkey';
@@ -1126,6 +1155,7 @@ export type Database = {
           sets_rival: number | null;
           tipo: Database['public']['Enums']['tipo_partido'] | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'partido_confrontacion_id_fkey';
@@ -1189,8 +1219,8 @@ export type Database = {
         Returns: undefined;
       };
       descartar_cuenta: { Args: { p_email: string }; Returns: undefined };
-      es_admin: { Args: never; Returns: boolean };
-      es_gestor: { Args: never; Returns: boolean };
+      es_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      es_gestor: { Args: Record<PropertyKey, never>; Returns: boolean };
       guardar_alineacion: {
         Args: { p_confrontacion: string; p_parejas: Json };
         Returns: undefined;
@@ -1232,7 +1262,7 @@ export type Database = {
         Returns: boolean;
       };
       listar_cuentas_pendientes: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           alta: string;
           email: string;
@@ -1241,7 +1271,7 @@ export type Database = {
         }[];
       };
       listar_gestores: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           email: string;
           es_tu: boolean;
@@ -1256,7 +1286,7 @@ export type Database = {
       };
       quitar_permiso_gestor: { Args: { p_email: string }; Returns: undefined };
       reclamar_permiso_gestor: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['rol_usuario'];
       };
       usuario_google_con_correo: { Args: { p_email: string }; Returns: string };
