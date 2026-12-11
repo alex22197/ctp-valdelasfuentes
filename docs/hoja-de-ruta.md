@@ -130,7 +130,7 @@ general de diciembre»), en el orden en que se van haciendo:
 - [x] (#107) Portada durante las eliminatorias: qué nos jugamos y la liga anterior en una frase.
 - [x] (#108) Aviso de cookies compacto en el móvil: una franja sobre la barra inferior.
 - [x] (#109) Nombre corto de los equipos en tablas y resultados (`equipo.nombre_corto`).
-- [ ] (#110) Plantilla pública: balance claro e iniciales distintas.
+- [x] (#110) Plantilla pública: «2 de 5 ganados» e iniciales que no se repiten.
 - [ ] (#111) Ficha de jugador: explicar «Su temporada» y título con el nombre.
 - [ ] (#112) Gestión: próximo partido sin duplicar y acciones ordenadas.
 - [ ] (#16) Página pública de cada jornada, enlazada desde el calendario.

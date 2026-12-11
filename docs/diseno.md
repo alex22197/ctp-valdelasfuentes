@@ -89,9 +89,10 @@ clasificación, calendario y nombres.
 **Plantilla** (construida; pública, en el menú)
 
 - Chicos, chicas y comodines, por orden alfabético, en dos columnas en el móvil.
-- Cada jugador es una ficha con sus iniciales en un círculo verde y el nombre; debajo, «3
-  partidos» y «67 %» en una línea con una barra fina de victorias (o «Sin partidos»). Al tocarla
-  lleva a su ficha.
+- Cada jugador es una ficha con sus iniciales en un círculo verde y el nombre; debajo, «2 de 5
+  ganados» con una barra fina de victorias (o «Sin partidos»), sin porcentaje en grande (#110).
+  Las iniciales no se repiten en la plantilla: si coinciden, se alargan («Joe» y «Jor»). Al
+  tocarla lleva a su ficha.
 - Los comodines salen aparte, con «No tienen ficha pública», y sin enlace salvo para los
   gestores.
 

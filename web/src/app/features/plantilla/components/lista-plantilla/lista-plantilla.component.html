@@ -17,9 +17,9 @@
           <span class="balance">Sin partidos</span>
         } @else {
           <span class="balance">
-            {{ fila.partidos }}&nbsp;{{ fila.partidos === 1 ? 'partido' : 'partidos' }}
-            <strong class="porcentaje">{{ fila.porcentajeVictorias }}&nbsp;%</strong>
-            <span class="solo-lector"> ganados</span>
+            <strong class="ganados">{{ fila.ganados }}</strong
+            >&nbsp;de {{ fila.partidos }}
+            ganados
           </span>
           <span class="barra" aria-hidden="true">
             <span class="barra-ganados" [style.width.%]="fila.porcentajeVictorias"></span>
