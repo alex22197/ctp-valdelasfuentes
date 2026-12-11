@@ -1,10 +1,6 @@
 @let partido = confrontacion();
 <section class="pista" aria-labelledby="titulo-proximo-partido">
-  <h2 id="titulo-proximo-partido" class="antetitulo">
-    Próximo partido{{
-      partido.jornada ? ', jornada ' + partido.jornada : nombreFase() ? ': ' + nombreFase() : ''
-    }}
-  </h2>
+  <h2 id="titulo-proximo-partido" class="antetitulo">{{ antetitulo() }}</h2>
 
   <p class="equipo">
     <span class="equipo-nombre">
@@ -25,6 +21,15 @@
     </span>
     <span class="equipo-condicion">Visitante</span>
   </p>
+
+  @if (queNosJugamos().length > 0) {
+    <div class="en-juego">
+      <h3 class="en-juego-titulo">Qué nos jugamos</h3>
+      @for (frase of queNosJugamos(); track frase) {
+        <p class="en-juego-frase">{{ frase }}</p>
+      }
+    </div>
+  }
 
   <ul class="detalles">
     <li class="detalle">

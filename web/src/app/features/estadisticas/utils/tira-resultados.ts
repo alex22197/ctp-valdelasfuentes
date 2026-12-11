@@ -3,7 +3,7 @@ import { resultadoDe } from '@data-access/confrontaciones/resultado-confrontacio
 import type { JornadaJugada } from '@data-access/estadisticas/interfaces/jornada-jugada.interface';
 import type { GrupoResultadosTira } from '../interfaces/grupo-resultados-tira.interface';
 import type { ResultadoJornadaTira } from '../interfaces/resultado-jornada-tira.interface';
-import { nombreCortoFase } from './nombre-corto-fase';
+import { nombreCortoFase } from '@shared/utils/nombre-corto-fase';
 
 const NOMBRE_RESULTADO: Record<ResultadoConfrontacion | 'pendiente', string> = {
   victoria: 'victoria',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import type { Fase } from '@data-access/competiciones/interfaces/fase.interface';
-import { nombreCortoFase } from '../../utils/nombre-corto-fase';
+import { nombreCortoFase } from '@shared/utils/nombre-corto-fase';
 
 /**
  * Píldoras para elegir «Toda la liga» o una de sus fases, en una sola fila que se desliza si

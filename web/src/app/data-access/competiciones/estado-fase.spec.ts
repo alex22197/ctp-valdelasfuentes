@@ -18,6 +18,13 @@ describe('estadoFase', () => {
     expect(estadoFase(fase(3), fase(2))).toBe('proxima');
   });
 
+  it('la actual que aún no ha empezado es próxima', () => {
+    const actual = { ...fase(2), inicio: '2026-12-12' };
+    expect(estadoFase(actual, actual, '2026-12-11')).toBe('proxima');
+    expect(estadoFase(actual, actual, '2026-12-12')).toBe('en-juego');
+    expect(estadoFase(fase(2), fase(2), '2026-12-11')).toBe('en-juego');
+  });
+
   it('sin fase actual, todas en juego', () => {
     expect(estadoFase(fase(1), null)).toBe('en-juego');
   });
