@@ -122,6 +122,29 @@ Solo para gestores (`gestorGuard`), pensadas para el móvil. La jornada 1 se jue
   de cada página; la app de Google está en producción y cualquiera puede entrar con su cuenta.
 - (#20) Avisar al equipo en el grupo antes de compartir la web.
 
+## 6. Revisión general de diciembre
+
+Cambios y mejoras de la revisión de la web del 11 de diciembre de 2026 (milestone «Revisión
+general de diciembre»), en el orden en que se van haciendo:
+
+- [x] (#107) Portada durante las eliminatorias: qué nos jugamos y la liga anterior en una frase.
+- [ ] (#108) Aviso de cookies compacto en el móvil.
+- [ ] (#109) Nombre corto de los equipos en tablas y resultados.
+- [ ] (#110) Plantilla pública: balance claro e iniciales distintas.
+- [ ] (#111) Ficha de jugador: explicar «Su temporada» y título con el nombre.
+- [ ] (#112) Gestión: próximo partido sin duplicar y acciones ordenadas.
+- [ ] (#16) Página pública de cada jornada, enlazada desde el calendario.
+- [ ] (#113) Estadísticas en pestañas.
+- [ ] (#114) Crear y cerrar fases desde Gestión.
+- [ ] (#116) Historial contra el rival en el próximo partido.
+- [ ] (#117) Marcador en directo el día de partido.
+- [ ] (#118) Resumen de la jornada para WhatsApp.
+- [ ] (#119) Quién lleva más tiempo sin jugar, al hacer la convocatoria.
+- [ ] (#120) Rachas y logros en la ficha de jugador.
+- [ ] (#121) Varias temporadas: selector y archivo.
+- [ ] (#115) Cruces de toda nuestra categoría en las eliminatorias (scraper).
+- [ ] (#122) Modo oscuro, si Alex lo decide.
+
 ## Mejoras para después
 
 Propuestas durante el diseño, por orden aproximado de utilidad:

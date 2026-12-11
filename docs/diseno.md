@@ -34,12 +34,18 @@ clasificación, calendario y nombres.
   arriba, la **red** (línea blanca de lado a lado) y el visitante abajo. Una bola amarilla marca
   a nuestro equipo. Debajo, la fecha y la sede. Si la sede es un enlace de Google Maps, sale el
   nombre del sitio, su dirección y un botón blanco «Cómo llegar» que abre el mapa.
+- En una **eliminatoria** (retos, fase previa, play-off, Masters) la tarjeta lleva el nombre corto
+  de la fase y, bajo el rival, un recuadro de línea «Qué nos jugamos» con lo que da ganar o
+  perder según la normativa (#107).
 - **Convocatoria**: las 6 parejas, cada una sobre su media pista (revés a la izquierda, drive a
   la derecha). El mixto en verde lima. Si no hay alineación, las seis pistas vacías (solo sus
   líneas, en discontinuo) y «Todavía no está publicada…».
 - **Clasificación** del grupo, una línea por equipo (nombre condensado), con nuestra fila
   resaltada y la bola amarilla tras el nombre.
 - Bajo la clasificación, los **resultados del grupo** en la última jornada con algún resultado.
+- Durante una eliminatoria la tabla de la liga anterior ya no cambia: en su lugar, una frase
+  («En la Clausura quedamos 3.º de 4.») y el enlace a la clasificación completa. La fase actual
+  sale como «Próxima» hasta el día en que empieza.
 - **Calendario** (#100): la fase en juego abierta, con «Por jugar» por fecha (el próximo partido
   destacado sobre fondo de pista suave) y «Jugados» del más reciente al más antiguo. Cada fila:
   «J1», rival y, en gris, fecha corta y «En casa» o «Fuera». A la derecha, el resultado en una

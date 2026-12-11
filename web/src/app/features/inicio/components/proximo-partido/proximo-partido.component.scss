@@ -51,6 +51,29 @@
   @include pista.red;
 }
 
+// Lo que da ganar o perder una eliminatoria, bajo el rival: un recuadro de línea, como las
+// del saque, para que se lea aparte de la fecha y la sede.
+.en-juego {
+  position: relative;
+  margin-top: var(--espacio-5);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1.5px solid rgb(255 255 255 / 26%);
+  border-radius: var(--radio-contenedor);
+}
+
+.en-juego-titulo {
+  margin: 0 0 var(--espacio-1);
+  color: var(--color-bola);
+  font-size: var(--texto-s);
+  font-weight: 700;
+}
+
+.en-juego-frase {
+  margin: 0;
+  font-size: var(--texto-s);
+  line-height: 1.4;
+}
+
 .detalles {
   @include pista.detalles;
 }
