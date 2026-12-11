@@ -96,6 +96,15 @@ clasificación, calendario y nombres.
 - Los comodines salen aparte, con «No tienen ficha pública», y sin enlace salvo para los
   gestores.
 
+**Gestión** (construida; solo gestores, en `/gestion`)
+
+- Arriba, el próximo partido entero; en «Todas las jornadas» solo se señala con «Es el próximo
+  partido», que sube a su tarjeta, para no repetir botones (#112).
+- En cada tarjeta, las acciones a lo ancho: antes del partido, «Convocatoria» (y en la próxima,
+  «Cambiar fecha, hora y sede»); «Meter resultados» desde el día del partido, como en la
+  portada; jugada la jornada, «Editar resultados» delante de «Alineación».
+- Aplazar y suspender, al final, como enlaces discretos bajo una línea fina.
+
 **Plantilla, gestión** (construida; solo gestores, en `/gestion/plantilla`)
 
 - Es un vestuario: una lista de una columna, no tarjetas. Chicos, chicas y comodines (con las

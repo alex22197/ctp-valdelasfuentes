@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { estaPorJugar, etiquetaEstadoJornada } from '@data-access/confrontaciones/estado-jornada';
+import { diaDeJuego } from '@data-access/confrontaciones/proxima-confrontacion';
 import type { ConfrontacionNuestroEquipo } from '@data-access/confrontaciones/interfaces/confrontacion-nuestro-equipo.interface';
 import type { EstadoPorJugar } from '@data-access/confrontaciones/interfaces/estado-por-jugar.type';
 import { FechaConfrontacionPipe } from '@shared/pipes/fecha-confrontacion.pipe';
+import { fechaIsoEnMadrid } from '@shared/utils/fechas';
 import { ACCION_INACTIVA } from '@shared/utils/accion-con-estado';
 import type { EstadoAccion } from '@shared/utils/interfaces/estado-accion.type';
 import { EstadoJornadaComponent } from '../estado-jornada/estado-jornada.component';
@@ -35,6 +37,19 @@ export class JornadaGestionComponent {
   });
 
   protected readonly etiquetaEstado = computed(() => etiquetaEstadoJornada(this.jornada().estado));
+
+  /**
+   * Los resultados se meten desde el día del partido, como en la portada; antes solo si ya hay
+   * alguno (para completarlos). Una jornada terminada siempre se puede corregir.
+   */
+  protected readonly conResultados = computed(() => {
+    const jornada = this.jornada();
+    if (this.estadoPorJugar() === null || jornada.marcador) {
+      return true;
+    }
+    const dia = diaDeJuego(jornada);
+    return dia !== null && dia <= fechaIsoEnMadrid(new Date());
+  });
 
   protected readonly accionResultados = computed(() => {
     if (this.estadoPorJugar() === null) {

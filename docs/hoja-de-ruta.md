@@ -132,7 +132,7 @@ general de diciembre»), en el orden en que se van haciendo:
 - [x] (#109) Nombre corto de los equipos en tablas y resultados (`equipo.nombre_corto`).
 - [x] (#110) Plantilla pública: «2 de 5 ganados» e iniciales que no se repiten.
 - [x] (#111) Ficha de jugador: «Su temporada» explicada, con la fase bajo sus jornadas, y el nombre en la pestaña.
-- [ ] (#112) Gestión: próximo partido sin duplicar y acciones ordenadas.
+- [x] (#112) Gestión: próximo partido sin duplicar y acciones ordenadas.
 - [ ] (#16) Página pública de cada jornada, enlazada desde el calendario.
 - [ ] (#113) Estadísticas en pestañas.
 - [ ] (#114) Crear y cerrar fases desde Gestión.

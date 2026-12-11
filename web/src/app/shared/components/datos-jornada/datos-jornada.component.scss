@@ -2,6 +2,11 @@
   display: block;
 }
 
+// Dentro de una tarjeta con acciones a lo ancho (Gestión), su botón también lo va.
+:host(.a-lo-ancho) > .boton {
+  width: 100%;
+}
+
 .formulario {
   display: flex;
   flex-direction: column;
