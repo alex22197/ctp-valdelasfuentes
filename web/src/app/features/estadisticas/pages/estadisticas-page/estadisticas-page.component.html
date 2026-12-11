@@ -25,9 +25,23 @@
       <ctp-filtro-fase [fases]="activa.fases" [(seleccion)]="datos.idFase" />
     }
 
+    @if (equipo.partidos.error()) {
+      <ctp-mensaje-estado tipo="error" texto="No se han podido cargar los partidos del equipo." />
+    } @else if (!equipo.partidos.hasValue()) {
+      <ctp-mensaje-estado tipo="cargando" texto="Cargando los partidos…" esqueleto="grafica" />
+    } @else if (equipo.partidos.value().length > 0) {
+      <section class="seccion" aria-labelledby="titulo-balance">
+        <h2 id="titulo-balance" class="titulo-seccion">{{ equipo.titular() }}</h2>
+        <ctp-pista-temporada [resumen]="equipo.resumen()" />
+        <p class="texto-secundario">
+          Cada bola es un partido de una pareja. Las amarillas pasaron la red: son los que ganamos.
+        </p>
+      </section>
+    }
+
     @switch (datos.estadoCuadricula()) {
       @case ('cargando') {
-        <ctp-mensaje-estado tipo="cargando" texto="Cargando las jornadas…" esqueleto="grafica" />
+        <ctp-mensaje-estado tipo="cargando" texto="Cargando las jornadas…" esqueleto="tarjetas" />
       }
       @case ('error') {
         <ctp-mensaje-estado tipo="error" texto="No se han podido cargar las jornadas." />
@@ -36,21 +50,13 @@
         @if (datos.cuadricula().length === 0) {
           <ctp-mensaje-estado tipo="vacio" texto="Todavía no se ha jugado ninguna jornada." />
         } @else {
-          <section class="seccion" aria-labelledby="titulo-evolucion">
-            <h2 id="titulo-evolucion" class="titulo-seccion">Evolución de la temporada</h2>
-            <p class="texto-secundario">
-              Puntos acumulados en cada fase, sin contar sanciones, y partidos ganados en cada
-              jornada. Toca una jornada para ver cómo fue.
-            </p>
-            <ctp-evolucion-temporada
+          <section class="seccion" aria-labelledby="titulo-jornadas">
+            <h2 id="titulo-jornadas" class="titulo-seccion">Jornada a jornada</h2>
+            <p class="texto-secundario">Toca una jornada para ver sus partidos.</p>
+            <ctp-resultados-jornadas
               [jornadas]="datos.jornadasDeFase()"
               [filas]="datos.cuadricula()"
             />
-          </section>
-
-          <section class="seccion" aria-labelledby="titulo-jornadas">
-            <h2 id="titulo-jornadas" class="titulo-seccion">Jornada a jornada</h2>
-            <ctp-cuadricula-jornadas [filas]="datos.cuadricula()" />
           </section>
         }
       }
@@ -75,6 +81,17 @@
         <ctp-nosotros-contra-grupo [equipos]="equipo.equiposGrupo()" />
       }
     </section>
+
+    @if (datos.estadoCuadricula() === 'lista' && datos.cuadricula().length > 0) {
+      <section class="seccion" aria-labelledby="titulo-evolucion">
+        <h2 id="titulo-evolucion" class="titulo-seccion">Evolución de la temporada</h2>
+        <p class="texto-secundario">
+          Puntos acumulados en cada fase, sin contar sanciones, y partidos ganados en cada jornada.
+          Toca una jornada para ver cómo fue.
+        </p>
+        <ctp-evolucion-temporada [jornadas]="datos.jornadasDeFase()" [filas]="datos.cuadricula()" />
+      </section>
+    }
 
     <section class="seccion" aria-labelledby="titulo-forma">
       <h2 id="titulo-forma" class="titulo-seccion">Mapa de forma</h2>
@@ -116,11 +133,7 @@
       }
     </section>
 
-    @if (equipo.partidos.error()) {
-      <ctp-mensaje-estado tipo="error" texto="No se han podido cargar los partidos del equipo." />
-    } @else if (!equipo.partidos.hasValue()) {
-      <ctp-mensaje-estado tipo="cargando" texto="Cargando los partidos…" esqueleto="grafica" />
-    } @else if (equipo.partidos.value().length > 0) {
+    @if (equipo.partidos.hasValue() && equipo.partidos.value().length > 0) {
       <section class="seccion" aria-labelledby="titulo-casa-fuera">
         <h2 id="titulo-casa-fuera" class="titulo-seccion">Casa y fuera</h2>
         <p class="texto-secundario">

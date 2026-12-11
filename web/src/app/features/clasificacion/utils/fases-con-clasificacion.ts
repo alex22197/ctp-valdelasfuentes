@@ -13,5 +13,5 @@ export function fasesConClasificacion(fases: readonly Fase[], hoyIso: string): F
   return fases
     .filter((fase) => TIPOS_CON_CLASIFICACION.includes(fase.tipo))
     .sort((a, b) => b.orden - a.orden)
-    .map((fase) => ({ fase, estado: estadoFase(fase, actual) }));
+    .map((fase) => ({ fase, estado: estadoFase(fase, actual, hoyIso) }));
 }

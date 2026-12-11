@@ -2,10 +2,23 @@ import type { EstadoFase } from './interfaces/estado-fase.type';
 import type { Fase } from './interfaces/fase.interface';
 import type { TipoFase } from './interfaces/tipo-fase.type';
 
-/** Si una fase ya terminó, es la que se juega o viene después, según su orden. */
-export function estadoFase(fase: Fase, actual: Fase | null): EstadoFase {
-  if (!actual || fase.orden === actual.orden) {
+/**
+ * Si una fase ya terminó, es la que se juega o viene después, según su orden. La actual todavía
+ * es «próxima» si se sabe que empieza después de `hoyIso` (AAAA-MM-DD): entre dos fases, la web
+ * ya enseña la siguiente.
+ */
+export function estadoFase(
+  fase: Fase,
+  actual: Fase | null,
+  hoyIso: string | null = null,
+): EstadoFase {
+  if (!actual) {
     return 'en-juego';
+  }
+  if (fase.orden === actual.orden) {
+    return hoyIso !== null && actual.inicio !== null && actual.inicio > hoyIso
+      ? 'proxima'
+      : 'en-juego';
   }
   return fase.orden < actual.orden ? 'terminada' : 'proxima';
 }

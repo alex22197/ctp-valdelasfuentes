@@ -12,7 +12,7 @@ type FilaFaseEquipo = Pick<
   | 'partidos_favor'
   | 'partidos_contra'
   | 'actualizado_en'
-> & { equipo: Pick<Tables<'equipo'>, 'id' | 'nombre' | 'es_nuestro'> };
+> & { equipo: Pick<Tables<'equipo'>, 'id' | 'nombre' | 'nombre_corto' | 'es_nuestro'> };
 
 export function mapearFilaClasificacion(fila: FilaFaseEquipo): FilaClasificacion {
   return {

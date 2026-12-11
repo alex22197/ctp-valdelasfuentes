@@ -9,9 +9,13 @@ const jugador = (
   comodin = false,
 ): JugadorPlantilla => ({ id, nombreMostrar, sexo, ladoPreferido: null, comodin });
 
-const resumen = (partidos: number, porcentajeVictorias: number | null): ResumenJugador => ({
+const resumen = (
+  partidos: number,
+  porcentajeVictorias: number | null,
+  ganados = 0,
+): ResumenJugador => ({
   partidos,
-  ganados: 0,
+  ganados,
   perdidos: 0,
   porcentajeVictorias,
   setsGanados: 0,
@@ -38,18 +42,28 @@ describe('agruparPlantilla', () => {
     expect(grupos.comodines.map((f) => f.nombreMostrar)).toEqual(['Jess']);
   });
 
-  it('añade partidos y porcentaje, o cero partidos si no ha jugado', () => {
-    const grupos = agruparPlantilla(jugadores, new Map([['s', resumen(3, 67)]]));
+  it('añade partidos, ganados y porcentaje, o cero partidos si no ha jugado', () => {
+    const grupos = agruparPlantilla(jugadores, new Map([['s', resumen(3, 67, 2)]]));
     expect(grupos.chicos.find((f) => f.id === 's')).toEqual({
       id: 's',
       nombreMostrar: 'Sergio',
       iniciales: 'Se',
       partidos: 3,
+      ganados: 2,
       porcentajeVictorias: 67,
     });
     expect(grupos.chicos.find((f) => f.id === 'al')).toMatchObject({
       partidos: 0,
+      ganados: 0,
       porcentajeVictorias: null,
     });
+  });
+
+  it('no repite iniciales en toda la plantilla', () => {
+    const grupos = agruparPlantilla(
+      [jugador('jo', 'Joel', 'masculino'), jugador('jr', 'Jorge', 'masculino')],
+      new Map(),
+    );
+    expect(grupos.chicos.map((f) => f.iniciales)).toEqual(['Joe', 'Jor']);
   });
 });

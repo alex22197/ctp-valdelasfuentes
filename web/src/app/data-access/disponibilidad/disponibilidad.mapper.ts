@@ -11,9 +11,17 @@ export type FilaPlantillaConvocable = Pick<
 export type FilaDisponibilidad = Pick<Tables<'disponibilidad'>, 'jugador_id' | 'convocado'>;
 
 /**
+ * El día con el que se mira quién está de baja: el de la jornada si ya pasó, y si no, hoy.
+ * Las dos fechas son AAAA-MM-DD; una jornada sin fecha se mira con la de hoy.
+ */
+export function fechaReferenciaPlantilla(diaJornada: string | null, hoy: string): string {
+  return diaJornada !== null && diaJornada < hoy ? diaJornada : hoy;
+}
+
+/**
  * Jugadores que se pueden convocar en una jornada: la plantilla y los comodines, marcando
- * quién está ya convocado. Quien se dio de baja en `hoy` (AAAA-MM-DD) queda fuera, salvo
- * que ya esté convocado.
+ * quién está ya convocado. Quien estaba de baja en `hoy` (AAAA-MM-DD; ver
+ * `fechaReferenciaPlantilla`) queda fuera, salvo que ya esté convocado.
  */
 export function mapearConvocables(
   plantilla: readonly FilaPlantillaConvocable[],

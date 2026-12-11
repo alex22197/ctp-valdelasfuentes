@@ -1,7 +1,14 @@
-<a class="volver" routerLink="/">
-  <ctp-icono nombre="volver" />
-  Volver al inicio
-</a>
+@if (datos.jugada() && datos.confrontacionActual(); as jugada) {
+  <a class="volver" [routerLink]="['/resultados', jugada.id]">
+    <ctp-icono nombre="volver" />
+    Volver a los resultados
+  </a>
+} @else {
+  <a class="volver" routerLink="/">
+    <ctp-icono nombre="volver" />
+    Volver al inicio
+  </a>
+}
 
 @if (datos.confrontacion.error()) {
   <ctp-mensaje-estado
@@ -13,7 +20,8 @@
 } @else if (datos.confrontacionActual(); as confrontacion) {
   <header class="cabecera">
     <p class="texto-secundario">
-      Convocatoria{{ confrontacion.jornada ? ', jornada ' + confrontacion.jornada : '' }}
+      {{ datos.jugada() ? 'Alineación' : 'Convocatoria'
+      }}{{ confrontacion.jornada ? ', jornada ' + confrontacion.jornada : '' }}
     </p>
     <h1 class="titulo-pagina">{{ confrontacion.rival.nombre }}</h1>
     <p class="texto-secundario">
@@ -39,9 +47,16 @@
         (guardar)="datos.guardarDatosJornada($event)"
       />
     }
-    <p class="estado" [class.estado--publicada]="confrontacion.convocatoriaPublicada">
-      {{ confrontacion.convocatoriaPublicada ? 'Publicada' : 'Borrador' }}
-    </p>
+    @if (datos.jugada()) {
+      <p class="aviso-jugada">
+        Ya se jugó: corrige quién jugó cada partido o en qué lado y guarda. Los resultados no
+        cambian.
+      </p>
+    } @else {
+      <p class="estado" [class.estado--publicada]="confrontacion.convocatoriaPublicada">
+        {{ confrontacion.convocatoriaPublicada ? 'Publicada' : 'Borrador' }}
+      </p>
+    }
   </header>
 
   @if (datos.partidos.error() || datos.convocables.error()) {
@@ -89,7 +104,7 @@
           >
             Descartar cambios
           </button>
-        } @else {
+        } @else if (!datos.jugada()) {
           @if (confrontacion.convocatoriaPublicada) {
             <button
               type="button"
@@ -113,14 +128,20 @@
       </div>
       @if (datos.hayCambios()) {
         <p class="texto-secundario">
-          Guarda los cambios para publicar la convocatoria o copiarla para WhatsApp.
+          @if (datos.jugada()) {
+            Guarda los cambios para que cuenten en las estadísticas y en las fichas.
+          } @else {
+            Guarda los cambios para publicar la convocatoria o copiarla para WhatsApp.
+          }
         </p>
       }
       @if (datos.error(); as mensaje) {
         <p class="error" role="alert">{{ mensaje }}</p>
       }
 
-      <ctp-copiar-convocatoria [tabla]="datos.tabla()" [copiable]="datos.copiable()" />
+      @if (!datos.jugada()) {
+        <ctp-copiar-convocatoria [tabla]="datos.tabla()" [copiable]="datos.copiable()" />
+      }
     </section>
   }
 } @else {

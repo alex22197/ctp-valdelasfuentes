@@ -34,18 +34,25 @@ clasificación, calendario y nombres.
   arriba, la **red** (línea blanca de lado a lado) y el visitante abajo. Una bola amarilla marca
   a nuestro equipo. Debajo, la fecha y la sede. Si la sede es un enlace de Google Maps, sale el
   nombre del sitio, su dirección y un botón blanco «Cómo llegar» que abre el mapa.
+- En una **eliminatoria** (retos, fase previa, play-off, Masters) la tarjeta lleva el nombre corto
+  de la fase y, bajo el rival, un recuadro de línea «Qué nos jugamos» con lo que da ganar o
+  perder según la normativa (#107).
 - **Convocatoria**: las 6 parejas, cada una sobre su media pista (revés a la izquierda, drive a
   la derecha). El mixto en verde lima. Si no hay alineación, las seis pistas vacías (solo sus
   líneas, en discontinuo) y «Todavía no está publicada…».
 - **Clasificación** del grupo, una línea por equipo (nombre condensado), con nuestra fila
   resaltada y la bola amarilla tras el nombre.
 - Bajo la clasificación, los **resultados del grupo** en la última jornada con algún resultado.
+- Durante una eliminatoria la tabla de la liga anterior ya no cambia: en su lugar, una frase
+  («En la Clausura quedamos 3.º de 4.») y el enlace a la clasificación completa. La fase actual
+  sale como «Próxima» hasta el día en que empieza.
 - **Calendario** (#100): la fase en juego abierta, con «Por jugar» por fecha (el próximo partido
   destacado sobre fondo de pista suave) y «Jugados» del más reciente al más antiguo. Cada fila:
   «J1», rival y, en gris, fecha corta y «En casa» o «Fuera». A la derecha, el resultado en una
   ficha verde, gris o roja (victoria, empate o derrota), o la etiqueta «Próximo» o «Aplazada».
   Las fases terminadas van plegadas, con su balance («Terminada · 1 empate, 2 derrotas»). A los
-  gestores, un solo enlace por fila según toque: convocatoria, meter resultados o editarlos.
+  gestores, los enlaces según toque: la convocatoria antes del partido; el día del partido,
+  también meter resultados; y cuando ya pasó, los resultados y la alineación (para corregirla).
 - En escritorio, a dos columnas: el próximo partido junto a la convocatoria y, debajo, la
   clasificación junto al calendario.
 
@@ -82,11 +89,21 @@ clasificación, calendario y nombres.
 **Plantilla** (construida; pública, en el menú)
 
 - Chicos, chicas y comodines, por orden alfabético, en dos columnas en el móvil.
-- Cada jugador es una ficha con sus iniciales en un círculo verde y el nombre; debajo, «3
-  partidos» y «67 %» en una línea con una barra fina de victorias (o «Sin partidos»). Al tocarla
-  lleva a su ficha.
+- Cada jugador es una ficha con sus iniciales en un círculo verde y el nombre; debajo, «2 de 5
+  ganados» con una barra fina de victorias (o «Sin partidos»), sin porcentaje en grande (#110).
+  Las iniciales no se repiten en la plantilla: si coinciden, se alargan («Joe» y «Jor»). Al
+  tocarla lleva a su ficha.
 - Los comodines salen aparte, con «No tienen ficha pública», y sin enlace salvo para los
   gestores.
+
+**Gestión** (construida; solo gestores, en `/gestion`)
+
+- Arriba, el próximo partido entero; en «Todas las jornadas» solo se señala con «Es el próximo
+  partido», que sube a su tarjeta, para no repetir botones (#112).
+- En cada tarjeta, las acciones a lo ancho: antes del partido, «Convocatoria» (y en la próxima,
+  «Cambiar fecha, hora y sede»); «Meter resultados» desde el día del partido, como en la
+  portada; jugada la jornada, «Editar resultados» delante de «Alineación».
+- Aplazar y suspender, al final, como enlaces discretos bajo una línea fina.
 
 **Plantilla, gestión** (construida; solo gestores, en `/gestion/plantilla`)
 
@@ -126,18 +143,30 @@ clasificación, calendario y nombres.
 
 **Estadísticas** (construida; pública, en el menú)
 
-- Filtro en píldoras: «Toda la liga» y cada fase de la competición.
-- **Evolución de la temporada**: barras claras con los partidos ganados en cada jornada y una
-  línea por fase con los puntos acumulados (sin sanciones; vuelven a cero en cada fase y una
-  jornada con partidos pendientes queda como hueco). Al tocar una jornada sale su ficha
-  abierta debajo; al entrar, la última.
-- **Jornada a jornada**: una ficha por jornada (`ctp-ficha-jornada`), cerrada. Arriba, número,
+Arriba va lo que se entiende de un vistazo, sin gráficas que haya que explicar; el detalle,
+debajo.
+
+- Filtro en píldoras, en una sola fila que se desliza: «Toda la liga» y cada fase con su nombre
+  corto («Apertura», «Retos de descenso»), sin la división ni la zona.
+- **La pista de la temporada** (`ctp-pista-temporada`, #103): el título dice el dato («Hemos
+  ganado 19 de 42 partidos») y la pista lo dibuja. Cada bola es un partido de una pareja: al
+  otro lado de la red, las amarillas que pasaron (ganados); en nuestro campo, pegadas a la red,
+  las que no (perdidos, solo el contorno). La cifra de ganados es la grande; la de perdidos, más
+  baja. Las bolas aparecen una detrás de otra al entrar y encogen cuando hay muchas.
+- **Jornada a jornada** (`ctp-resultados-jornadas`): una tira con la ficha de marcador de cada
+  jornada, en su orden y por fase: verde si ganamos, gris si empatamos, rojo si perdimos (como
+  en el calendario) y en discontinuo si quedan partidos por jugar. Al tocar una sale su ficha
+  debajo (`ctp-ficha-jornada`), cerrada; al entrar, la última. Arriba, número,
   rival, marcador y puntos («puntos pendientes» si falta algún partido); debajo, una tira con un
   recuadro por partido agrupado en Masculino, Femenino y Mixto. Al abrirla, cada partido con
   «Pareja 1…», quién jugó y los sets, o «WO», «Abandono», «Suspendido» o «Por jugar». Ganado:
   verde oscuro relleno y ✓; perdido: borde rojo y ✕; por jugar: borde discontinuo y –
   (mixin `resultado.marca` de `_resultado-partido.scss`). Sin códigos tipo M1: no se
   entienden.
+- **Evolución de la temporada** (más abajo, tras «Nosotros contra el grupo»): barras claras con
+  los partidos ganados en cada jornada y una línea por fase con los puntos acumulados (sin
+  sanciones; vuelven a cero en cada fase y una jornada con partidos pendientes queda como
+  hueco). Al tocar una jornada sale su ficha abierta debajo.
 - **Nosotros contra el grupo**: barras de ECharts que salen del centro, a la derecha los partidos
   a favor (verde oscuro) y a la izquierda los en contra (rojo) de cada equipo del grupo, de
   mejor a peor diferencia, el nuestro en negrita. Salen de `fase_equipo` sumando las fases

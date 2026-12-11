@@ -54,10 +54,13 @@ async function crearTarjeta(): Promise<Tarjeta> {
 }
 
 describe('ResultadoPartidoComponent', () => {
-  it('muestra el partido y su pareja', async () => {
+  it('muestra el partido y quién juega en cada lado', async () => {
     const tarjeta = await crearTarjeta();
     expect(tarjeta.elemento.querySelector('h2')?.textContent).toContain('Masculino, pareja 1');
-    expect(tarjeta.elemento.textContent).toContain('Sergio y Jorge');
+    const lados = [...tarjeta.elemento.querySelectorAll('.lado')].map((lado) =>
+      lado.textContent?.replace(/\s+/g, ' ').trim(),
+    );
+    expect(lados).toEqual(['Revés Sergio', 'Drive Jorge']);
   });
 
   it('emite el marcador cuando es válido', async () => {

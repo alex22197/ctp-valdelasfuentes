@@ -76,6 +76,9 @@ Solo para gestores (`gestorGuard`), pensadas para el móvil. La jornada 1 se jue
 8. ~~(#92) **Jornadas aplazadas y suspendidas**~~: hecho. En Gestión, cada jornada por jugar se
    aplaza o se suspende (se borra su fecha) y se puede deshacer; sale una etiqueta en el
    calendario. Un WO de todo el equipo se mete como WO en los seis partidos.
+9. ~~(#102) **Corregir la alineación después de jugar**~~: hecho. La alineación se abre desde
+   los resultados, Gestión y el calendario también en jornadas jugadas (sin publicación ni
+   copia para WhatsApp), y cada partido de los resultados dice quién jugó de revés y de drive.
 
 ## 3. Scraper semanal y copia de seguridad
 
@@ -118,6 +121,29 @@ Solo para gestores (`gestorGuard`), pensadas para el móvil. La jornada 1 se jue
 - ~~(#19) Página de privacidad y app de Google publicada~~: hecho. `/privacidad`, enlazada al pie
   de cada página; la app de Google está en producción y cualquiera puede entrar con su cuenta.
 - (#20) Avisar al equipo en el grupo antes de compartir la web.
+
+## 6. Revisión general de diciembre
+
+Cambios y mejoras de la revisión de la web del 11 de diciembre de 2026 (milestone «Revisión
+general de diciembre»), en el orden en que se van haciendo:
+
+- [x] (#107) Portada durante las eliminatorias: qué nos jugamos y la liga anterior en una frase.
+- [x] (#108) Aviso de cookies compacto en el móvil: una franja sobre la barra inferior.
+- [x] (#109) Nombre corto de los equipos en tablas y resultados (`equipo.nombre_corto`).
+- [x] (#110) Plantilla pública: «2 de 5 ganados» e iniciales que no se repiten.
+- [x] (#111) Ficha de jugador: «Su temporada» explicada, con la fase bajo sus jornadas, y el nombre en la pestaña.
+- [x] (#112) Gestión: próximo partido sin duplicar y acciones ordenadas.
+- [ ] (#16) Página pública de cada jornada, enlazada desde el calendario.
+- [ ] (#113) Estadísticas en pestañas.
+- [ ] (#114) Crear y cerrar fases desde Gestión.
+- [ ] (#116) Historial contra el rival en el próximo partido.
+- [ ] (#117) Marcador en directo el día de partido.
+- [ ] (#118) Resumen de la jornada para WhatsApp.
+- [ ] (#119) Quién lleva más tiempo sin jugar, al hacer la convocatoria.
+- [ ] (#120) Rachas y logros en la ficha de jugador.
+- [ ] (#121) Varias temporadas: selector y archivo.
+- [ ] (#115) Cruces de toda nuestra categoría en las eliminatorias (scraper).
+- [ ] (#122) Modo oscuro, si Alex lo decide.
 
 ## Mejoras para después
 

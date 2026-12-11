@@ -1,0 +1,31 @@
+@let variasFases = grupos().length > 1;
+<div class="tira">
+  @for (grupo of grupos(); track grupo.faseId) {
+    <div class="fase" role="group" [attr.aria-label]="grupo.nombre">
+      @if (variasFases) {
+        <p class="nombre-fase" aria-hidden="true">{{ grupo.nombre }}</p>
+      }
+      <div class="fichas">
+        @for (jornada of grupo.jornadas; track jornada.confrontacionId) {
+          <button
+            type="button"
+            class="ficha"
+            [attr.data-resultado]="jornada.resultado"
+            [attr.aria-pressed]="elegida() === jornada.confrontacionId"
+            (click)="elegida.set(jornada.confrontacionId)"
+          >
+            @if (jornada.etiqueta) {
+              <span class="etiqueta" aria-hidden="true">{{ jornada.etiqueta }}</span>
+            }
+            <span class="marcador" aria-hidden="true">{{ jornada.marcador }}</span>
+            <span class="solo-lector">{{ jornada.descripcion }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (detalle(); as fila) {
+  <ctp-ficha-jornada class="detalle" [fila]="fila" />
+}

@@ -4,6 +4,7 @@ export interface FilaPlantilla {
   readonly nombreMostrar: string;
   readonly iniciales: string;
   readonly partidos: number;
+  readonly ganados: number;
   /** `null` si todavía no ha jugado ningún partido. */
   readonly porcentajeVictorias: number | null;
 }

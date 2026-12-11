@@ -31,18 +31,26 @@
   }
 
   <div class="acciones">
-    @if (estadoPorJugar()) {
-      <a class="boton" [routerLink]="['/convocatoria', actual.id]">
-        Convocatoria
+    <a class="boton" [routerLink]="['/convocatoria', actual.id]">
+      {{ estadoPorJugar() ? 'Convocatoria' : 'Alineación' }}
+      <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
+    </a>
+    @if (conResultados()) {
+      <a
+        class="boton"
+        [class.primero]="estadoPorJugar() === null"
+        [routerLink]="['/resultados', actual.id]"
+      >
+        {{ accionResultados() }}
         <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
       </a>
     }
-    <a class="boton" [routerLink]="['/resultados', actual.id]">
-      {{ accionResultados() }}
-      <span class="solo-lector"> contra {{ actual.rival.nombre }}</span>
-    </a>
   </div>
 
+  <!-- Lo que la página añada a la tarjeta, como el formulario de fecha y sede. -->
+  <div class="extra"><ng-content /></div>
+
+  <!-- Aplazar o suspender, al final y discretos: es lo menos habitual. -->
   @if (estadoPorJugar(); as estado) {
     <ctp-estado-jornada
       class="cambio-estado"
@@ -52,7 +60,4 @@
       (cambiar)="cambiarEstado.emit($event)"
     />
   }
-
-  <!-- Lo que la página añada a la tarjeta, como el formulario de fecha y sede. -->
-  <div class="extra"><ng-content /></div>
 </article>

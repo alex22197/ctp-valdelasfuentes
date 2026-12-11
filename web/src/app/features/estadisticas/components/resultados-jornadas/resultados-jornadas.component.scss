@@ -1,0 +1,99 @@
+:host {
+  display: block;
+}
+
+// Una fase detrás de otra; si no caben en una fila, la siguiente baja entera.
+.tira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4) var(--espacio-6);
+}
+
+.fase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.nombre-fase {
+  margin: 0;
+  color: var(--color-tinta-tenue);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+// La misma ficha de marcador del calendario de la portada, con el número de jornada encima.
+.ficha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 2px solid transparent;
+  border-radius: var(--radio-control);
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    transform var(--duracion-rapida) var(--curva-salida),
+    box-shadow var(--duracion-rapida);
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &[data-resultado='victoria'] {
+    background: var(--color-pista);
+    color: var(--color-sobre-pista);
+  }
+
+  // Un empate no es victoria: ni verde ni rojo.
+  &[data-resultado='empate'] {
+    background: var(--color-borde-fuerte);
+    color: var(--color-tinta);
+  }
+
+  &[data-resultado='derrota'] {
+    background: var(--color-derrota);
+    color: var(--color-sobre-pista);
+  }
+
+  // Con partidos por jugar el marcador aún puede cambiar: sin color y en discontinuo.
+  &[data-resultado='pendiente'] {
+    border: 2px dashed var(--color-borde-control);
+    background: var(--color-superficie);
+    color: var(--color-tinta);
+  }
+
+  // La elegida, con un aro: es la que se ve en la ficha de debajo.
+  &[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--color-fondo),
+      0 0 0 5px var(--color-tinta);
+  }
+}
+
+.etiqueta {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.marcador {
+  font-size: var(--texto-l);
+  font-weight: 800;
+  font-stretch: var(--anchura-condensada);
+  font-variant-numeric: tabular-nums;
+}
+
+.detalle {
+  display: block;
+  margin-top: var(--espacio-4);
+}

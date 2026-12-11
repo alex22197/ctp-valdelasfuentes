@@ -16,7 +16,7 @@ import type { SetFormulario } from '../../interfaces/set-formulario.interface';
 import {
   OPCIONES_RESULTADO,
   construirMarcador,
-  describirPareja,
+  ladosPareja,
   marcadoresIguales,
   resultadoLlevaSets,
   setsFormularioDesde,
@@ -60,7 +60,7 @@ export class ResultadoPartidoComponent {
     etiquetaPartido(this.partido().tipo, this.partido().numero),
   );
   protected readonly pareja = computed(() =>
-    describirPareja(this.partido().reves, this.partido().drive),
+    ladosPareja(this.partido().reves, this.partido().drive),
   );
   protected readonly tienePareja = computed(
     () => this.partido().reves !== null || this.partido().drive !== null,

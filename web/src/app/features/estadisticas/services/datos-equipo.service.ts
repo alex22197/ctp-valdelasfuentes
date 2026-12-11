@@ -6,12 +6,13 @@ import { balanceCasaFuera, balancePorCategoria, partidosAjustados } from '../uti
 import { sumarPartidosDelGrupo } from '../utils/partidos-grupo';
 import { calcularQuimica } from '../utils/quimica-parejas';
 import { rachasPorJugador } from '../utils/rachas-jugadores';
+import { resumirTemporada, titularTemporada } from '../utils/resumen-temporada';
 import { DatosEstadisticasService } from './datos-estadisticas.service';
 
 /**
- * Lo que necesitan las gráficas del equipo (mapa de forma, nosotros contra el grupo, casa y
- * fuera, partidos ajustados, rachas y química), filtrado por la fase elegida en `DatosEstadisticasService`. Se
- * provee en la página de estadísticas.
+ * Lo que necesitan las gráficas del equipo (la pista de la temporada, mapa de forma, nosotros
+ * contra el grupo, casa y fuera, partidos ajustados, rachas y química), filtrado por la fase
+ * elegida en `DatosEstadisticasService`. Se provee en la página de estadísticas.
  */
 @Injectable()
 export class DatosEquipoService {
@@ -56,6 +57,10 @@ export class DatosEquipoService {
   );
 
   private readonly lista = computed(() => (this.partidos.hasValue() ? this.partidos.value() : []));
+
+  /** Partidos ganados y perdidos, para la pista de arriba, y la frase que lo dice. */
+  readonly resumen = computed(() => resumirTemporada(this.lista()));
+  readonly titular = computed(() => titularTemporada(this.resumen()));
 
   readonly casaFuera = computed(() => balanceCasaFuera(this.lista()));
   readonly categorias = computed(() => balancePorCategoria(this.lista()));

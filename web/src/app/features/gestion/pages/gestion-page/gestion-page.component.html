@@ -37,6 +37,7 @@
           (cambiarEstado)="datos.cambiarEstado(proxima.id, $event)"
         >
           <ctp-datos-jornada
+            class="a-lo-ancho"
             [jornada]="proxima"
             [estado]="datos.guardadoJornada.estado()"
             (guardar)="datos.guardarDatosJornada(proxima.id, $event)"
@@ -80,11 +81,19 @@
             <ul class="lista">
               @for (jornada of grupo.confrontaciones; track jornada.id) {
                 <li>
-                  <ctp-jornada-gestion
-                    [jornada]="jornada"
-                    [cambioEstado]="datos.estadoCambioDe(jornada.id)"
-                    (cambiarEstado)="datos.cambiarEstado(jornada.id, $event)"
-                  />
+                  @if (jornada.id === datos.organizadas().proxima?.id) {
+                    <!-- Ya está entera arriba: aquí solo se señala, para no repetir botones. -->
+                    <p class="es-la-proxima">
+                      <span class="rival-proxima">{{ jornada.rival.nombre }}</span>
+                      <a href="#titulo-proxima">Es el próximo partido</a>
+                    </p>
+                  } @else {
+                    <ctp-jornada-gestion
+                      [jornada]="jornada"
+                      [cambioEstado]="datos.estadoCambioDe(jornada.id)"
+                      (cambiarEstado)="datos.cambiarEstado(jornada.id, $event)"
+                    />
+                  }
                 </li>
               }
             </ul>

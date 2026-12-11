@@ -4,6 +4,7 @@ import { mapearEnfrentamientoGrupo } from './enfrentamiento-grupo.mapper';
 const equipo = (nombre: string, es_nuestro = false) => ({
   id: nombre,
   nombre,
+  nombre_corto: null,
   es_nuestro,
   sede: null,
 });

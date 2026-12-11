@@ -12,8 +12,7 @@
   list-style: none;
 }
 
-// Iniciales y nombre arriba; abajo, de lado a lado, los partidos y el % de victorias con su
-// barra. Todas las fichas tienen la misma forma, así que salen de la misma altura.
+// Iniciales y nombre arriba; abajo, de lado a lado, los partidos ganados con su barra. Todas las fichas tienen la misma forma, así que salen de la misma altura.
 .ficha {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -61,15 +60,15 @@ a.ficha {
   line-height: 1.15;
 }
 
+// «2 de 5 ganados»: el balance en palabras y la barra como apoyo, sin un porcentaje en grande
+// que deje un «0 %» junto al nombre de quien aún no ha ganado.
 .balance {
-  display: flex;
   grid-column: 1 / -1;
-  justify-content: space-between;
   color: var(--color-tinta-tenue);
   font-size: var(--texto-xs);
 }
 
-.porcentaje {
+.ganados {
   color: var(--color-tinta);
 }
 

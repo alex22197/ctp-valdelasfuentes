@@ -83,6 +83,10 @@
         <section class="seccion" aria-labelledby="titulo-temporada">
           <h2 id="titulo-temporada" class="titulo-seccion">Su temporada</h2>
           @if (datos.datos()?.resumen?.partidos) {
+            <p class="texto-secundario">
+              Cada barra es una jornada: los juegos que ganó menos los que perdió. Verde si ganó su
+              partido y rojo si lo perdió. Toca una barra para ver el resultado.
+            </p>
             <ctp-grafica-temporada [fases]="datos.temporada()" />
           }
           <ctp-temporada-jugador [fases]="datos.temporada()" />

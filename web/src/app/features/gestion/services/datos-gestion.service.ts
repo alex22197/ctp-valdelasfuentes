@@ -54,7 +54,7 @@ export class DatosGestionService {
   readonly jornadas = computed(() => aplanarCalendario(this.porFase()));
 
   estadoDe(fase: Fase): EstadoFase {
-    return estadoFase(fase, this.fase()?.fase ?? null);
+    return estadoFase(fase, this.fase()?.fase ?? null, fechaIsoEnMadrid(new Date()));
   }
 
   readonly organizadas = computed(() =>

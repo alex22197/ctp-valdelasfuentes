@@ -3,11 +3,24 @@ import { type FilaConfrontacion, mapearConfrontacionNuestroEquipo } from './conf
 const nosotros = {
   id: 'ctpa',
   nombre: 'CTPA Valdelasfuentes',
+  nombre_corto: null,
   es_nuestro: true,
   sede: 'https://maps.app.goo.gl/ciudad-deportiva',
 };
-const soto = { id: 'soto', nombre: 'Soto Torrejón', es_nuestro: false, sede: null };
-const padelgon = { id: 'padelgon', nombre: 'Padelgon "C"', es_nuestro: false, sede: null };
+const soto = {
+  id: 'soto',
+  nombre: 'Soto Torrejón',
+  nombre_corto: null,
+  es_nuestro: false,
+  sede: null,
+};
+const padelgon = {
+  id: 'padelgon',
+  nombre: 'Padelgon "C"',
+  nombre_corto: null,
+  es_nuestro: false,
+  sede: null,
+};
 
 function fila(cambios: Partial<FilaConfrontacion> = {}): FilaConfrontacion {
   return {
