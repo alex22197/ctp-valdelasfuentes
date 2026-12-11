@@ -8,4 +8,28 @@ describe('mapearEquipoResumen', () => {
       esNuestro: false,
     });
   });
+
+  it('añade el nombre corto solo si lo tiene', () => {
+    expect(
+      mapearEquipoResumen({
+        id: 'e2',
+        nombre: 'CTPA Valdelasfuentes',
+        nombre_corto: 'Valdelasfuentes',
+        es_nuestro: true,
+      }),
+    ).toEqual({
+      id: 'e2',
+      nombre: 'CTPA Valdelasfuentes',
+      nombreCorto: 'Valdelasfuentes',
+      esNuestro: true,
+    });
+    expect(
+      mapearEquipoResumen({
+        id: 'e3',
+        nombre: "Pa'delante",
+        nombre_corto: null,
+        es_nuestro: false,
+      }),
+    ).not.toHaveProperty('nombreCorto');
+  });
 });

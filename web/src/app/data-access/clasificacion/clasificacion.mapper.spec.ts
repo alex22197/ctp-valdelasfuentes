@@ -12,7 +12,12 @@ describe('mapearFilaClasificacion', () => {
         partidos_favor: 8,
         partidos_contra: 4,
         actualizado_en: '2026-10-21T16:00:00Z',
-        equipo: { id: 'ctpa', nombre: 'CTPA Valdelasfuentes', es_nuestro: true },
+        equipo: {
+          id: 'ctpa',
+          nombre: 'CTPA Valdelasfuentes',
+          nombre_corto: null,
+          es_nuestro: true,
+        },
       }),
     ).toEqual({
       posicion: 2,

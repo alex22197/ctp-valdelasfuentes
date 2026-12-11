@@ -5,7 +5,7 @@ import type { PartidosEquipoGrupo } from './interfaces/partidos-equipo-grupo.int
 export type FilaPartidosGrupo = Pick<
   Tables<'fase_equipo'>,
   'fase_id' | 'partidos_favor' | 'partidos_contra'
-> & { equipo: Pick<Tables<'equipo'>, 'id' | 'nombre' | 'es_nuestro'> };
+> & { equipo: Pick<Tables<'equipo'>, 'id' | 'nombre' | 'nombre_corto' | 'es_nuestro'> };
 
 export function mapearPartidosGrupo(fila: FilaPartidosGrupo): PartidosEquipoGrupo {
   return {
