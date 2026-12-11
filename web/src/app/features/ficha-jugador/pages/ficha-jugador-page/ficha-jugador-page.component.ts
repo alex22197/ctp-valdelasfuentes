@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { provideEchartsCore } from 'ngx-echarts';
+import { NOMBRE_SITIO } from '@core/config/sitio.constants';
 import { IconoComponent } from '@shared/components/icono/icono.component';
 import { MensajeEstadoComponent } from '@shared/components/mensaje-estado/mensaje-estado.component';
 import { TemaGraficasService } from '@shared/services/tema-graficas.service';
@@ -37,6 +39,18 @@ import { describirJugador } from '../../utils/describir-jugador';
 })
 export class FichaJugadorPageComponent {
   protected readonly datos = inject(DatosFichaJugadorService);
+
+  private readonly titulo = inject(Title);
+
+  constructor() {
+    // La ruta solo sabe que es «Jugador»: al llegar el nombre, la pestaña lo lleva.
+    effect(() => {
+      const nombre = this.datos.jugador()?.nombreMostrar;
+      if (nombre) {
+        this.titulo.setTitle(`${nombre} | ${NOMBRE_SITIO}`);
+      }
+    });
+  }
 
   protected readonly descripcion = computed(() => {
     const jugador = this.datos.jugador();
