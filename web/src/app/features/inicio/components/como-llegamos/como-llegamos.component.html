@@ -1,0 +1,49 @@
+@let actual = datos();
+<h3 class="titulo">Cómo llegamos</h3>
+
+<div class="bloque">
+  <h4 class="rotulo">Último partido</h4>
+  <ctp-fila-calendario
+    class="ultimo"
+    [jornada]="actual.ultimo.confrontacion"
+    [sinNumero]="actual.ultimo.etiqueta"
+    [disputada]="true"
+    [hoy]="hoy()"
+  />
+</div>
+
+@if (actual.forma.length > 1) {
+  <div class="bloque">
+    <h4 class="rotulo">Últimos {{ actual.forma.length }} partidos</h4>
+    <ol class="forma">
+      @for (partido of actual.forma; track partido.confrontacion.id) {
+        <li class="partido">
+          <span class="marcador" [class]="'marcador--' + partido.resultado">
+            {{ partido.marcador.nuestros }}-{{ partido.marcador.rival }}
+          </span>
+          <span class="solo-lector"
+            >{{ partido.resultado }} contra {{ partido.confrontacion.rival.nombre }},</span
+          >
+          <span class="etiqueta">{{ partido.etiqueta }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+}
+
+<div class="bloque">
+  <h4 class="rotulo">
+    {{
+      actual.condicion === 'local'
+        ? 'En casa, como el próximo partido'
+        : 'Fuera, como el próximo partido'
+    }}
+  </h4>
+  <ul class="balance">
+    @for (cifra of cifras(); track cifra.tipo) {
+      <li class="cifra" [class]="'cifra--' + cifra.tipo">
+        <span class="numero">{{ cifra.numero }}</span> {{ cifra.nombre }}
+      </li>
+    }
+  </ul>
+</div>

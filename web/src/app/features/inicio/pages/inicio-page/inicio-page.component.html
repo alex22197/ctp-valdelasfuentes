@@ -15,6 +15,7 @@
         [confrontacion]="proxima"
         [nombreFase]="datos.faseProxima()?.nombre ?? null"
         [queNosJugamos]="datos.queNosJugamos()"
+        [antecedentes]="datos.antecedentes()"
       />
 
       <section class="seccion" aria-labelledby="titulo-convocatoria">
@@ -28,7 +29,12 @@
         } @else if (datos.alineacion.error()) {
           <ctp-mensaje-estado tipo="error" texto="No se ha podido cargar la convocatoria." />
         } @else if (datos.partidosAlineacion().length === 0) {
-          <ctp-convocatoria-pendiente />
+          @if (datos.comoLlegamos(); as comoLlegamos) {
+            <p class="texto-secundario">Saldrá aquí cuando el capitán la publique.</p>
+            <ctp-como-llegamos [datos]="comoLlegamos" />
+          } @else {
+            <ctp-convocatoria-pendiente />
+          }
         } @else {
           <ctp-convocatoria-jornada
             [partidos]="datos.partidosAlineacion()"
@@ -58,31 +64,25 @@
         <h2 id="titulo-clasificacion" class="titulo-seccion">Clasificación</h2>
         <a routerLink="/clasificacion" class="texto-secundario">Ver detalle</a>
       </div>
-      @if (datos.resumenLigaAnterior(); as resumen) {
-        <!-- En una eliminatoria la tabla ya no cambia: basta con cómo acabamos. -->
-        <p class="resumen-liga">{{ resumen }}</p>
+      @if (datos.faseClasificacion(); as faseClasificacion) {
+        <p class="texto-secundario">
+          {{ faseClasificacion.nombre
+          }}{{ faseClasificacion.id !== faseActual.fase.id ? ' (final)' : '' }}
+        </p>
+      }
+      @if (!datos.faseClasificacion()) {
+        <ctp-mensaje-estado tipo="vacio" texto="En esta fase no hay clasificación." />
+      } @else if (datos.clasificacion.error()) {
+        <ctp-mensaje-estado tipo="error" texto="No se ha podido cargar la clasificación." />
+      } @else if (datos.clasificacion.isLoading()) {
+        <ctp-mensaje-estado tipo="cargando" texto="Cargando la clasificación…" esqueleto="tabla" />
       } @else {
-        @if (datos.faseClasificacion(); as faseClasificacion) {
-          <p class="texto-secundario">
-            {{ faseClasificacion.nombre
-            }}{{ faseClasificacion.id !== faseActual.fase.id ? ' (final)' : '' }}
-          </p>
-        }
-        @if (!datos.faseClasificacion()) {
-          <ctp-mensaje-estado tipo="vacio" texto="En esta fase no hay clasificación." />
-        } @else if (datos.clasificacion.error()) {
-          <ctp-mensaje-estado tipo="error" texto="No se ha podido cargar la clasificación." />
-        } @else if (datos.clasificacion.isLoading()) {
-          <ctp-mensaje-estado
-            tipo="cargando"
-            texto="Cargando la clasificación…"
-            esqueleto="tabla"
-          />
-        } @else {
-          <ctp-tabla-clasificacion [filas]="datos.filasClasificacion()" />
-          @if (datos.ultimaJornadaGrupo(); as jornada) {
-            <ctp-jornadas-grupo class="resultados-grupo" [jornadas]="[jornada]" />
-          }
+        <ctp-tabla-clasificacion [filas]="datos.filasClasificacion()" />
+        <!-- En una eliminatoria el grupo ya acabó: en vez de sus resultados, el camino. -->
+        @if (datos.caminoTemporada(); as camino) {
+          <ctp-camino-temporada class="bajo-tabla" [pasos]="camino" />
+        } @else if (datos.ultimaJornadaGrupo(); as jornada) {
+          <ctp-jornadas-grupo class="bajo-tabla" [jornadas]="[jornada]" />
         }
       }
     </section>

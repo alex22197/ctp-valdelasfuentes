@@ -6,6 +6,8 @@ import { MensajeEstadoComponent } from '@shared/components/mensaje-estado/mensaj
 import { TablaClasificacionComponent } from '@shared/components/tabla-clasificacion/tabla-clasificacion.component';
 import { CalendarioFaseComponent } from '../../components/calendario-fase/calendario-fase.component';
 import { FaseCalendarioComponent } from '../../components/fase-calendario/fase-calendario.component';
+import { CaminoTemporadaComponent } from '../../components/camino-temporada/camino-temporada.component';
+import { ComoLlegamosComponent } from '../../components/como-llegamos/como-llegamos.component';
 import { ConvocatoriaPendienteComponent } from '../../components/convocatoria-pendiente/convocatoria-pendiente.component';
 import { ConvocatoriaJornadaComponent } from '../../components/convocatoria-jornada/convocatoria-jornada.component';
 import { ProximaFaseComponent } from '../../components/proxima-fase/proxima-fase.component';
@@ -13,8 +15,9 @@ import { ProximoPartidoComponent } from '../../components/proximo-partido/proxim
 import { DatosInicioService } from '../../services/datos-inicio.service';
 
 /**
- * Portada: próximo partido, su convocatoria, la clasificación con los últimos resultados del
- * grupo y el calendario.
+ * Portada: próximo partido, su convocatoria (o cómo llegamos, si aún no está publicada), la
+ * clasificación con los últimos resultados del grupo o el camino hasta la eliminatoria, y el
+ * calendario.
  */
 @Component({
   selector: 'ctp-inicio-page',
@@ -24,6 +27,8 @@ import { DatosInicioService } from '../../services/datos-inicio.service';
     JornadasGrupoComponent,
     TablaClasificacionComponent,
     CalendarioFaseComponent,
+    CaminoTemporadaComponent,
+    ComoLlegamosComponent,
     FaseCalendarioComponent,
     ConvocatoriaJornadaComponent,
     ConvocatoriaPendienteComponent,

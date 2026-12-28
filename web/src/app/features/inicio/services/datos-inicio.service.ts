@@ -20,8 +20,11 @@ import {
 import { elegirProximaConfrontacion } from '@data-access/confrontaciones/proxima-confrontacion';
 import { JugadoresService } from '@data-access/jugadores/jugadores.service';
 import { fechaIsoEnMadrid } from '@shared/utils/fechas';
+import { antecedentesRival } from '../utils/antecedentes-rival';
+import { caminoTemporada } from '../utils/camino-temporada';
+import { comoLlegamos } from '../utils/como-llegamos';
 import { queNosJugamos } from '../utils/que-nos-jugamos';
-import { resumenLigaAnterior } from '../utils/resumen-liga-anterior';
+import { partidosJugados } from '../utils/partidos-jugados';
 
 /**
  * Datos de la página de inicio y sus dependencias: primero la fase actual, después su
@@ -42,15 +45,6 @@ export class DatosInicioService {
 
   readonly fase = computed(() => (this.faseActual.hasValue() ? this.faseActual.value() : null));
 
-  /**
-   * En una eliminatoria la tabla de la liga anterior ya no cambia: la portada la resume en una
-   * frase y deja sitio a lo que nos jugamos.
-   */
-  readonly enEliminatoria = computed(() => {
-    const actual = this.fase()?.fase;
-    return actual ? !TIPOS_CON_CLASIFICACION.includes(actual.tipo) : false;
-  });
-
   /** La fase del próximo partido: casi siempre la actual, salvo un aplazado de la anterior. */
   readonly faseProxima = computed(() => {
     const id = this.proximaConfrontacion()?.id;
@@ -64,16 +58,32 @@ export class DatosInicioService {
     return fase ? queNosJugamos(fase, this.proximaConfrontacion()?.condicion ?? null) : [];
   });
 
+  private readonly jugados = computed(() => partidosJugados(this.porFase()));
+
+  /** Cómo llegamos al próximo partido; `null` sin próximo partido o sin nada jugado. */
+  readonly comoLlegamos = computed(() => {
+    const proxima = this.proximaConfrontacion();
+    return proxima && comoLlegamos(this.jugados(), proxima.condicion);
+  });
+
+  /** Lo que pasó esta temporada contra el próximo rival. */
+  readonly antecedentes = computed(() => {
+    const proxima = this.proximaConfrontacion();
+    return proxima ? antecedentesRival(this.jugados(), proxima.rival.id) : [];
+  });
+
   /**
-   * Durante una eliminatoria, «En la Clausura quedamos 3.º de 4.» en lugar de la tabla y los
-   * resultados del grupo. `null` en una liga o si no salimos en la tabla.
+   * Durante una eliminatoria, las fases desde la última liga: su tabla ya no cambia y los
+   * resultados del grupo dejan de interesar. `null` en una liga.
    */
-  readonly resumenLigaAnterior = computed(() => {
+  readonly caminoTemporada = computed(() => {
+    const actual = this.fase()?.fase;
     const liga = this.faseClasificacion();
-    if (!this.enEliminatoria() || !liga || !this.clasificacion.hasValue()) {
+    if (!actual || !liga || TIPOS_CON_CLASIFICACION.includes(actual.tipo)) {
       return null;
     }
-    return resumenLigaAnterior(liga.nombre, this.filasClasificacion());
+    const calendario = conFaseActual(this.porFase(), actual);
+    return caminoTemporada(calendario, liga, this.filasClasificacion(), actual);
   });
 
   /** La fase cuya clasificación se enseña: en los retos, la de la apertura. */
