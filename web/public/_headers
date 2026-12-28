@@ -8,9 +8,10 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
-# Los ficheros con huella en el nombre (main-XXXX.js, styles-XXXX.css…) no cambian nunca: el
-# navegador los guarda un año. index.html no entra aquí y se revalida en cada visita.
+# El navegador guarda los ficheros, pero comprueba en cada visita que siguen igual. No se usa
+# «immutable» aunque lleven huella: durante un despliegue Cloudflare puede contestar index.html a
+# un .js que aún no tiene, y ese HTML se quedaría guardado un año (docs/despliegue.md).
 /*.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 /*.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate

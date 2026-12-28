@@ -94,8 +94,11 @@ Hace falta que la página de privacidad ya esté en la web publicada.
   política, o el navegador lo bloqueará sin avisar.
 - Para que no haga falta `'unsafe-inline'` en los scripts, `angular.json` desactiva
   `inlineCritical` en producción (Angular metía un script pequeño en `index.html`).
-- Los `.js` y `.css` llevan una huella en el nombre, así que se guardan un año en el navegador;
-  `index.html` se revalida en cada visita.
+- El navegador guarda los `.js` y `.css`, pero comprueba en cada visita que siguen igual. No se
+  usa `immutable` aunque lleven huella en el nombre: durante un despliegue Cloudflare puede
+  contestar `index.html` a un `.js` que aún no tiene, y ese HTML se quedaría guardado (#129).
+- Si una página no se puede cargar por eso, o porque la pestaña es de antes de publicar, la web
+  vuelve a pedir sus ficheros y se recarga una vez (`core/routing/recuperar-carga.ts`).
 - Para comprobarlo tras publicar: `curl -sI https://ctp-valdelasfuentes.padel-ctp.workers.dev/`.
 
 ## Google Analytics
