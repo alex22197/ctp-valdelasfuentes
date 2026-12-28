@@ -136,7 +136,7 @@ general de diciembre»), en el orden en que se van haciendo:
 - [ ] (#16) Página pública de cada jornada, enlazada desde el calendario.
 - [ ] (#113) Estadísticas en pestañas.
 - [ ] (#114) Crear y cerrar fases desde Gestión.
-- [ ] (#116) Historial contra el rival en el próximo partido.
+- [x] (#116) Historial contra el rival en el próximo partido.
 - [ ] (#117) Marcador en directo el día de partido.
 - [ ] (#118) Resumen de la jornada para WhatsApp.
 - [ ] (#119) Quién lleva más tiempo sin jugar, al hacer la convocatoria.
