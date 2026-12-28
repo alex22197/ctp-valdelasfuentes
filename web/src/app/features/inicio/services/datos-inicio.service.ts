@@ -61,7 +61,7 @@ export class DatosInicioService {
   /** Qué da ganar o perder el próximo partido, si es de una eliminatoria. */
   readonly queNosJugamos = computed(() => {
     const fase = this.faseProxima();
-    return fase ? queNosJugamos(fase) : [];
+    return fase ? queNosJugamos(fase, this.proximaConfrontacion()?.condicion ?? null) : [];
   });
 
   /**
