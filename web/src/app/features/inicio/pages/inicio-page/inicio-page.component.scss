@@ -31,15 +31,8 @@
   }
 }
 
-// En una eliminatoria, cómo acabamos la liga en una frase en lugar de la tabla.
-.resumen-liga {
-  margin: 0;
-  font-size: var(--texto-m);
-  font-weight: 600;
-}
-
-// Los resultados de los demás, bajo la tabla.
-.resultados-grupo {
+// Los resultados de los demás o, en una eliminatoria, el camino hasta ella.
+.bajo-tabla {
   margin-top: var(--espacio-3);
 }
 

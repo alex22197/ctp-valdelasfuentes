@@ -22,6 +22,10 @@
     <span class="equipo-condicion">Visitante</span>
   </p>
 
+  @for (antecedente of antecedentes(); track $index) {
+    <p class="antecedente">{{ antecedente }}</p>
+  }
+
   @if (queNosJugamos().length > 0) {
     <div class="en-juego">
       <h3 class="en-juego-titulo">Qué nos jugamos</h3>
@@ -34,10 +38,15 @@
   <ul class="detalles">
     <li class="detalle">
       <ctp-icono nombre="calendario" />
-      {{ partido | fechaConfrontacion }}
-      @if (etiquetaEstado(); as etiqueta) {
-        <span class="etiqueta-estado">{{ etiqueta }}</span>
-      }
+      <span class="fecha">
+        {{ partido | fechaConfrontacion }}
+        @if (cuentaAtras(); as falta) {
+          <span class="cuenta-atras">{{ falta }}</span>
+        }
+        @if (etiquetaEstado(); as etiqueta) {
+          <span class="etiqueta-estado">{{ etiqueta }}</span>
+        }
+      </span>
     </li>
     <li class="detalle detalle--sede">
       <ctp-icono nombre="ubicacion" />

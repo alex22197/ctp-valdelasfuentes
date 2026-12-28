@@ -51,6 +51,13 @@
   @include pista.red;
 }
 
+// Lo que ya pasó contra este rival esta temporada.
+.antecedente {
+  margin-top: var(--espacio-2);
+  color: var(--color-sobre-pista-suave);
+  font-size: var(--texto-s);
+}
+
 // Lo que da ganar o perder una eliminatoria, bajo el rival: un recuadro de línea, como las
 // del saque, para que se lea aparte de la fecha y la sede.
 .en-juego {
@@ -82,14 +89,30 @@
   @include pista.detalle;
 }
 
-// Aplazada o suspendida: en ámbar, que se lee bien también sobre el verde de la pista.
+// En el móvil, la cuenta atrás o el aviso bajan de línea antes que salirse.
+.fecha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-3);
+}
+
+// Junto a la fecha: lo que falta, en el amarillo de la bola, o que está aplazada o suspendida, en
+// ámbar, que se lee bien también sobre el verde de la pista.
+.cuenta-atras,
 .etiqueta-estado {
   padding: 0 var(--espacio-2);
   border-radius: var(--radio-pildora);
-  background: var(--color-aviso);
-  color: var(--color-aviso-texto);
+  background: var(--color-bola);
+  color: var(--color-tinta);
   font-size: var(--texto-xs);
   font-weight: 700;
+  line-height: 1.7;
+}
+
+.etiqueta-estado {
+  background: var(--color-aviso);
+  color: var(--color-aviso-texto);
 }
 
 // Con un enlace de mapa: el sitio, su dirección y «Cómo llegar». Nada se sale de la pista,

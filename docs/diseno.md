@@ -33,19 +33,25 @@ clasificación, calendario y nombres.
 - Bloque del **próximo partido** sobre una pista verde con el borde dibujado: equipo local
   arriba, la **red** (línea blanca de lado a lado) y el visitante abajo. Una bola amarilla marca
   a nuestro equipo. Debajo, la fecha y la sede. Si la sede es un enlace de Google Maps, sale el
-  nombre del sitio, su dirección y un botón blanco «Cómo llegar» que abre el mapa.
+  nombre del sitio, su dirección y un botón blanco «Cómo llegar» que abre el mapa. Junto a la
+  fecha, lo que falta («Faltan 12 días») y, bajo el rival, los partidos que ya hemos jugado contra
+  él esta temporada («Perdimos 2-4 contra ellos (Apertura, jornada 3)», #116).
 - En una **eliminatoria** (retos, fase previa, play-off, Masters) la tarjeta lleva el nombre corto
   de la fase y, bajo el rival, un recuadro de línea «Qué nos jugamos» con lo que da ganar o
   perder según la normativa (#107).
 - **Convocatoria**: las 6 parejas, cada una sobre su media pista (revés a la izquierda, drive a
-  la derecha). El mixto en verde lima. Si no hay alineación, las seis pistas vacías (solo sus
-  líneas, en discontinuo) y «Todavía no está publicada…».
+  la derecha). El mixto en verde lima.
+- Mientras la convocatoria no está publicada, **«Cómo llegamos»** (#127) en su sitio y a la altura
+  de la tarjeta: el último partido, los marcadores de los últimos cinco (del más antiguo al más
+  reciente, por el día en que se jugaron) y el balance en casa o fuera, según dónde toque. Sin
+  ningún resultado todavía, las seis pistas vacías y «Todavía no está publicada…».
 - **Clasificación** del grupo, una línea por equipo (nombre condensado), con nuestra fila
   resaltada y la bola amarilla tras el nombre.
 - Bajo la clasificación, los **resultados del grupo** en la última jornada con algún resultado.
-- Durante una eliminatoria la tabla de la liga anterior ya no cambia: en su lugar, una frase
-  («En la Clausura quedamos 3.º de 4.») y el enlace a la clasificación completa. La fase actual
-  sale como «Próxima» hasta el día en que empieza.
+- Durante una eliminatoria, la tabla final de la última liga y, en lugar de los resultados del
+  grupo, el **camino** hasta el próximo partido: una línea con un punto por fase (Clausura, 3.º de
+  4; fase previa, derrota 1-5; play-off final, 9 de enero). Lo pendiente lleva la bola amarilla
+  (#127). La fase actual sale como «Próxima» hasta el día en que empieza.
 - **Calendario** (#100): la fase en juego abierta, con «Por jugar» por fecha (el próximo partido
   destacado sobre fondo de pista suave) y «Jugados» del más reciente al más antiguo. Cada fila:
   «J1», rival y, en gris, fecha corta y «En casa» o «Fuera». A la derecha, el resultado en una

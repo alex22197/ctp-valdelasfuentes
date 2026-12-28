@@ -1,0 +1,9 @@
+<h3 class="titulo">Cómo hemos llegado hasta aquí</h3>
+<ol class="camino">
+  @for (paso of pasos(); track paso.id) {
+    <li class="paso" [class]="'paso--' + paso.estado">
+      <span class="nombre">{{ paso.nombre }}</span>
+      <span class="detalle">{{ nombreResultado[paso.estado] }}{{ paso.detalle }}</span>
+    </li>
+  }
+</ol>
