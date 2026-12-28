@@ -114,6 +114,11 @@ La versión para el equipo, explicada con ejemplos, está en la página pública
   primero del grupo 5 de 5ª.
 - Tras los retos un equipo puede cambiar de división, y por tanto de grupo y de URL.
   → cada `fase` guarda su `url_grupo`.
+- **Play-off final** (punto 4.3), el 9-10 de enero: los perdedores de la 2ª Categoría de la fase
+  previa juegan contra los ganadores de la 3ª por mantenerse o ascender de división, y así con
+  las siguientes. En casa del equipo de superior categoría. En 2026-27 jugamos en casa contra
+  Padelgon «C»: ganar es seguir en 4ª División y perder, bajar a 5ª. → fase `playoff`; el
+  nombre lleva nuestra división y la portada saca de ahí qué nos jugamos.
 - En los **retos, la fase previa de play-off y el play-off final**, si una eliminatoria de
   ascenso o descenso acaba empatada en todo (puntos, sets y juegos), **el mixto vale doble**.
 - En **Masters Oro** la alineación va obligatoriamente por **puntos FMP** y cada jugador

@@ -78,6 +78,7 @@ administrador. Para una fase nueva, una fila en `fase` con su `tipo`, `orden`, `
 | Retos                   | `https://ligamasterpadel.lansoft.es/php/area_fase_ver.php?id=1&fase=2` |
 | Clausura                | `https://ligamasterpadel.lansoft.es/php/area_grupo_clausura.php?id=4`  |
 | Fase previa de play-off | `https://ligamasterpadel.lansoft.es/php/area_fase_ver.php?id=1&fase=4` |
+| Play-off final          | `https://ligamasterpadel.lansoft.es/php/area_fase_ver.php?id=1&fase=5` |
 
 Al crearla se pone también el `fin` de la fase anterior: así la web pasa a enseñar la nueva
 aunque todavía no haya empezado. El scraper no lee una fase hasta el día de su `inicio`; para
