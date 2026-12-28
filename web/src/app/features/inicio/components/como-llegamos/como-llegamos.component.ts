@@ -19,9 +19,12 @@ export class ComoLlegamosComponent {
   /** Hoy en Madrid (AAAA-MM-DD). */
   readonly hoy = input(fechaIsoEnMadrid(new Date()));
 
-  /** Las tres cifras del balance, con su nombre en singular o plural. */
+  /** Las tres cifras del balance, o ninguna si aún no hemos jugado en ese sitio. */
   protected readonly cifras = computed(() => {
     const { victorias, empates, derrotas } = this.datos().balance;
+    if (victorias + empates + derrotas === 0) {
+      return [];
+    }
     return [
       { tipo: 'victoria', numero: victorias, nombre: victorias === 1 ? 'victoria' : 'victorias' },
       { tipo: 'empate', numero: empates, nombre: empates === 1 ? 'empate' : 'empates' },

@@ -14,7 +14,7 @@
 
 @if (actual.forma.length > 1) {
   <div class="bloque">
-    <h4 class="rotulo">Últimos {{ actual.forma.length }} partidos</h4>
+    <h4 class="rotulo">Últimos {{ actual.forma.length }}, del más antiguo al último</h4>
     <ol class="forma">
       @for (partido of actual.forma; track partido.confrontacion.id) {
         <li class="partido">
@@ -31,19 +31,21 @@
   </div>
 }
 
-<div class="bloque">
-  <h4 class="rotulo">
-    {{
-      actual.condicion === 'local'
-        ? 'En casa, como el próximo partido'
-        : 'Fuera, como el próximo partido'
-    }}
-  </h4>
-  <ul class="balance">
-    @for (cifra of cifras(); track cifra.tipo) {
-      <li class="cifra" [class]="'cifra--' + cifra.tipo">
-        <span class="numero">{{ cifra.numero }}</span> {{ cifra.nombre }}
-      </li>
-    }
-  </ul>
-</div>
+@if (cifras().length > 0) {
+  <div class="bloque">
+    <h4 class="rotulo">
+      {{
+        actual.condicion === 'local'
+          ? 'En casa, como el próximo partido'
+          : 'Fuera, como el próximo partido'
+      }}
+    </h4>
+    <ul class="balance">
+      @for (cifra of cifras(); track cifra.tipo) {
+        <li class="cifra" [class]="'cifra--' + cifra.tipo">
+          <span class="numero">{{ cifra.numero }}</span> {{ cifra.nombre }}
+        </li>
+      }
+    </ul>
+  </div>
+}

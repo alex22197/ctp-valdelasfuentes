@@ -58,7 +58,11 @@ export class DatosInicioService {
     return fase ? queNosJugamos(fase, this.proximaConfrontacion()?.condicion ?? null) : [];
   });
 
-  private readonly jugados = computed(() => partidosJugados(this.porFase()));
+  /** Lo jugado antes del próximo partido: él no cuenta, aunque la liga ya publique su marcador. */
+  private readonly jugados = computed(() => {
+    const idProxima = this.proximaConfrontacion()?.id;
+    return partidosJugados(this.porFase()).filter((p) => p.confrontacion.id !== idProxima);
+  });
 
   /** Cómo llegamos al próximo partido; `null` sin próximo partido o sin nada jugado. */
   readonly comoLlegamos = computed(() => {
